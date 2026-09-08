@@ -74,6 +74,6 @@ The public endpoints are [FORME](https://forme-ecommerce.vercel.app) and [Swagge
 
 ## Frontend design system
 
-FORME now uses Tailwind semantic tokens and editable shadcn Button, Badge and Skeleton components. The existing visual identity and layouts remain; catalog/navigation layout migration is tracked in [#54](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/54). New feature UI composes these primitives.
+FORME uses Tailwind semantic tokens and editable shadcn components. Header/footer, section headings, product cards and details are shared compositions. Mobile navigation uses a Sheet with focus management; catalog tools use Input, Checkbox and NativeSelect. Lucide supplies consistent UI icons. Existing product/hero artwork is unchanged; no new hand-drawn SVGs were added. The migration is delivered in [#56](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/56).
 
-The [component guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/design-system.md) covers adding components with the pinned CLI, CSS layering without Preflight during migration, server/client boundaries, accessibility and reduced motion. Frontend agent guidance points to the same rules.
+The [component guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/design-system.md) covers adding components with the pinned CLI, Tailwind Preflight after the completed page migration, server/client boundaries, accessibility and reduced motion. Frontend agent guidance points to the same rules.
