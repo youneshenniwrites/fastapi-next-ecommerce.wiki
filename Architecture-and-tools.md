@@ -4,7 +4,7 @@
 
 | Component | Tools | Responsibility |
 | --- | --- | --- |
-| Storefront | Next.js App Router, React, TypeScript | Responsive FORME catalog, detail pages, client filtering/sorting, loading, empty and error states |
+| Storefront | Next.js App Router, React, TypeScript, Tailwind v4, shadcn/ui | Responsive FORME catalog, detail pages, client filtering/sorting, loading, empty and error states |
 | API | Python, FastAPI, Pydantic | Request validation, authentication, authorization and product operations |
 | Persistence | SQLAlchemy, PostgreSQL | Store users and products; enforce database constraints |
 | Schema changes | Alembic | Apply versioned database migrations |
@@ -71,3 +71,9 @@ flowchart LR
 ```
 
 The public endpoints are [FORME](https://forme-ecommerce.vercel.app) and [Swagger](https://forme-api-production.vercel.app/docs). The initial production release uses reviewed main commit 4606e67. Hosted PostgreSQL can suspend idle compute; the API validates pooled connections before checkout to replace closed connections. It does not retry interrupted transactions or replay writes. Free quotas and cold starts remain demo limitations.
+
+## Frontend design system
+
+FORME now uses Tailwind semantic tokens and editable shadcn Button, Badge and Skeleton components. The existing visual identity and layouts remain; catalog/navigation layout migration is tracked in [#54](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/54). New feature UI composes these primitives.
+
+The [component guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/design-system.md) covers adding components with the pinned CLI, CSS layering without Preflight during migration, server/client boundaries, accessibility and reduced motion. Frontend agent guidance points to the same rules.
