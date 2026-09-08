@@ -10,6 +10,20 @@
 - Backend/frontend CI, coverage, integration/browser checks and dependency auditing.
 - Contributor/security guidance, development skills, ownership and naming conventions.
 
+### Retrospective record
+
+The foundation above was completed before the Kanban board was created. The
+board-only card **Delivered foundation — retrospective summary** has been archived;
+this section preserves its historical context rather than representing it as an
+implementation ticket.
+
+It covered the authentication/catalog foundation, reproducible local setup, FORME
+storefront, OpenAPI onboarding, full-stack CI and Wiki. The card referenced merged
+PRs #1–5, #7–8, #12–20 and #23; consult the
+[repository PR history](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pulls?q=is%3Apr+is%3Amerged)
+for individual changes. This is a retrospective baseline, not a claim that the
+remaining shopping journey is complete.
+
 ## Next delivery sequence
 
 1. **Customer frontend authentication:** register, login, profile, logout and secure server-mediated session handling.
