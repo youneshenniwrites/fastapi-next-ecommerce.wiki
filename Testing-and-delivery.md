@@ -25,6 +25,10 @@ flowchart TD
     R --> M[Squash merge]
 ```
 
+## Delivery board
+
+[FORME engineering delivery](https://github.com/users/youneshenniwrites/projects/1) is linked to the repository. Statuses are Backlog → Ready → In progress → In review → Done. Keep one implementation ticket active at a time. Every implementation PR references its GitHub issue, uses `Closes #number` when it fully completes that ticket, and records validation. Move a ticket to Done only after its acceptance criteria are met and its implementing PR is merged. This is the delivery policy; no additional board automation is claimed.
+
 ## PR workflow
 
 Use focused branches such as `feat/frontend-auth` and Conventional Commit subjects such as `feat(auth): add customer sign-in`. PR bodies include Summary, Jira ticket, Changes, Validation and Compatibility/operations. Write **No Jira ticket.** when none exists. Assign the owner and apply scope labels while preserving real authorship.

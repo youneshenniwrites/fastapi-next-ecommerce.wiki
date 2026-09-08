@@ -4,6 +4,8 @@ FORME is a fictional desk-accessories shop built as a senior software engineerin
 
 **Status as of 8 September 2026:** the catalog storefront and user/product API work. The complete shopping journey and Azure hosting remain planned.
 
+[Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
+
 ## Read the handbook
 
 1. [Architecture and tools](Architecture-and-tools) — components, responsibilities, and how a request flows.
