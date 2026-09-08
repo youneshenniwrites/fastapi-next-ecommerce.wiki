@@ -4,7 +4,7 @@
 
 [Production storefront](https://forme-ecommerce.vercel.app) · [Production Swagger](https://forme-api-production.vercel.app/docs) · [Production OpenAPI](https://forme-api-production.vercel.app/openapi.json). For experiments and fictional registrations, prefer the separate development environment below.
 
-The API root `/` currently returns FastAPI’s `Not Found` response because there is no homepage route. Use `/docs` for Swagger or `/health` for liveness; the storefront is a separate project.
+Opening either API domain root `/` redirects to `/docs` (Swagger UI), so Vercel dashboard domain links open interactive documentation. Use `/health` for liveness; the storefront is a separate project. Existing API endpoints and the OpenAPI contract are unchanged.
 
 ## Hosted development environment
 
