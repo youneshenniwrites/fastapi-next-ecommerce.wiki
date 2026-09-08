@@ -27,7 +27,7 @@ flowchart TD
 
 ## Delivery board
 
-[FORME engineering delivery](https://github.com/users/youneshenniwrites/projects/1) is linked to the repository. Statuses are Backlog → Ready → In progress → In review → Done. Keep one implementation ticket active at a time. Every implementation PR references its GitHub issue, uses `Closes #number` when it fully completes that ticket, and records validation. Move a ticket to Done only after its acceptance criteria are met and its implementing PR is merged. This is the delivery policy; no additional board automation is claimed.
+[FORME engineering delivery](https://github.com/users/youneshenniwrites/projects/1) is linked to the repository. The repository's [delivery workflow](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery.md) defines ticket scope, board transitions, PR linkage and completion evidence. The board owns live status; this Wiki explains the system. Scheduled dependency review is not configured.
 
 ## PR workflow
 

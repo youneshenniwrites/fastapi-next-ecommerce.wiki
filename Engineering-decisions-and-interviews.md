@@ -33,3 +33,7 @@ Be candid: checkout, payments and customer frontend sessions are unfinished. CI 
 - How would you deploy a migration safely and recover from a bad release?
 
 Use the [portfolio plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio.md) to keep answers aligned with implementation.
+
+## Next design proposal
+
+The [customer-session proposal for #24](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) records cookie, origin, expiry, logout and testing decisions before implementation. It is proposed behavior, not a delivered session system.
