@@ -11,7 +11,7 @@ These are explanations of the current design and its tradeoffs, not claims that 
 | Generated OpenAPI types | Make frontend/backend contract changes visible | Compile-time types do not replace runtime validation or integration tests |
 | Real API browser tests | Verify the frontend against implemented behavior | Slower and more operationally involved than isolated unit tests |
 | Local catalog filtering | Sufficient for a six-product demo | The 100-item limit requires server-side search/pagination as scale grows |
-| Azure deferred | Establish a working product before paying for hosting | No publicly accessible demo endpoint yet |
+| Vercel Hobby + Neon Free | Publish the portfolio without a card or hosting bill | Serverless runtime, quotas and cold starts; Azure is optional future migration |
 
 ## Five-minute interview walkthrough
 

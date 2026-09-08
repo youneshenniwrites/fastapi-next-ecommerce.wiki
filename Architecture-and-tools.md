@@ -57,3 +57,17 @@ See [current architecture](https://github.com/youneshenniwrites/fastapi-next-eco
 ## Customer session boundary
 
 PR #41 adds POST `/api/session/login`, GET `/api/session/me` and POST `/api/session/logout`. Mutations require the exact configured APP_ORIGIN; private responses are not cached. HTTPS uses Secure cookies, and loopback HTTP requires explicit local configuration. Logout clears the browser cookie but does not revoke a copied JWT. See the [session design and configuration](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md).
+
+## Hosted demo
+
+GitHub owns code, reviews and delivery. Vercel Hobby hosts separate development and production projects for Next.js and FastAPI; Neon Free stores their data in separate PostgreSQL projects and roles. Each API has its own signing key, and each frontend uses the exact trusted HTTPS origin for session writes. No Render service or paid Azure infrastructure is used.
+
+```mermaid
+flowchart LR
+    Visitor[Visitor] --> Web[Next.js on Vercel]
+    Web --> API[FastAPI on Vercel]
+    API --> DB[(Neon PostgreSQL)]
+    Dev[Development frontend and API] --> DevDB[(Separate development database)]
+```
+
+The public endpoints are [FORME](https://forme-ecommerce.vercel.app) and [Swagger](https://forme-api-production.vercel.app/docs). The initial production release uses reviewed main commit 4606e67. Hosted PostgreSQL can suspend idle compute; the API validates pooled connections before checkout to replace closed connections. It does not retry interrupted transactions or replay writes. Free quotas and cold starts remain demo limitations.

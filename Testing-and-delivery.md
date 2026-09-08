@@ -43,7 +43,7 @@ Repository skills document naming, ownership, backend/frontend work and maintena
 
 ## Build is not deployment
 
-The frontend CI produces an artifact after browser tests pass. Azure deployment is not configured. Required-check branch protection is also a separate repository control, not something workflow YAML automatically enforces.
+The frontend CI produces an artifact after browser tests pass. Vercel hosts development and production, backed by isolated Neon databases. The first production release was deployed from reviewed main through the CLI. GitHub-driven production CD is in PR #49 and PR previews remain #45; passing CI alone does not deploy the application until the delivery workflow is merged and verified. Required-check branch protection is also a separate repository control, not something workflow YAML automatically enforces.
 
 See [CI details](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/ci.md), [contributor guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/CONTRIBUTING.md), [security policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/SECURITY.md), and [live Actions runs](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions).
 

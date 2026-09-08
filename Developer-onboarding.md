@@ -1,5 +1,13 @@
 # Developer onboarding
 
+## Public demo
+
+[Production storefront](https://forme-ecommerce.vercel.app) · [Production Swagger](https://forme-api-production.vercel.app/docs) · [Production OpenAPI](https://forme-api-production.vercel.app/openapi.json). For experiments and fictional registrations, prefer the separate development environment below.
+
+## Hosted development environment
+
+Use the [development storefront](https://forme-ecommerce-development.vercel.app) and [Swagger UI](https://forme-api-development.vercel.app/docs) without installing Docker. Import [the hosted OpenAPI contract](https://forme-api-development.vercel.app/openapi.json) into Postman and set the API base URL to `https://forme-api-development.vercel.app`. Use fictional accounts only. These free services can take longer on the first request.
+
 ## Run the local stack
 
 Prerequisites: Git, Python 3.12, uv, and a running Docker engine with Compose. Frontend development uses Node 24.20.0 and npm 11.19.1 at this baseline; consult the repository for future updates.
