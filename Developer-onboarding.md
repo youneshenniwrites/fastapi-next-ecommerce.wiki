@@ -1,0 +1,49 @@
+# Developer onboarding
+
+## Run the local stack
+
+Prerequisites: Git, Python 3.12, uv, and a running Docker engine with Compose. Frontend development uses Node 24.20.0 and npm 11.19.1 at this baseline; consult the repository for future updates.
+
+```sh
+git clone https://github.com/youneshenniwrites/fastapi-next-ecommerce.git
+cd fastapi-next-ecommerce
+make dev
+make demo
+```
+
+`make dev` preserves or generates local credentials, installs locked Python dependencies, builds the API, starts PostgreSQL, applies migrations and waits for health. `make demo` seeds six fictional products only when the catalog is empty. Credentials are ignored by Git. `make down` stops the stack while preserving database data.
+
+Start the storefront in a terminal:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+## Open the application
+
+These links refer to **the reader's own computer**, and require the services to be running. They are not public deployments.
+
+- [Storefront](http://localhost:3000)
+- [Swagger UI](http://localhost:8000/docs)
+- [ReDoc](http://localhost:8000/redoc)
+- [OpenAPI JSON](http://localhost:8000/openapi.json)
+- [Health](http://localhost:8000/health)
+
+```sh
+curl --fail http://localhost:8000/health
+curl --fail 'http://localhost:8000/api/v1/products/?skip=0&limit=10'
+```
+
+Health reports process liveness. A successful catalog request also exercises the database.
+
+## Make authenticated requests
+
+In Swagger, expand a product GET, select **Try it out**, then **Execute**. Register a fictional customer through `/api/v1/auth/register`. In **Authorize**, use its email as username and its password. Call `/api/v1/auth/me` to inspect the profile.
+
+In Postman, import the running `/openapi.json` URL or download the [checked-in snapshot](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/openapi.json). Generate a collection and set its base URL to `http://localhost:8000`. Login uses **x-www-form-urlencoded** username/password fields. Use the returned access_token as a Bearer Token for `/api/v1/auth/me`. Keep passwords and tokens local and out of shared exports. Use the desktop app or Desktop Agent to reach localhost.
+
+Product writes require an admin created through the explicit CLI; public signup does not grant admin permissions. See the [complete API walkthrough and troubleshooting](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md) and [safe demo/admin setup](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/demo.md).
+
+If a port is occupied, inspect its owner instead of stopping another service. Compose supports DB_PORT and API_PORT overrides; host database settings and client URLs must match. Do not delete volumes as a startup workaround.

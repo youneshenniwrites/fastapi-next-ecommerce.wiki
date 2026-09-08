@@ -1,0 +1,1 @@
+Engineering handbook · Baseline: 8 September 2026 · [Repository](https://github.com/youneshenniwrites/fastapi-next-ecommerce) · [Versioned documentation](https://github.com/youneshenniwrites/fastapi-next-ecommerce/tree/main/docs)

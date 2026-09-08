@@ -1,0 +1,55 @@
+# Architecture and tools
+
+## Components and responsibilities
+
+| Component | Tools | Responsibility |
+| --- | --- | --- |
+| Storefront | Next.js App Router, React, TypeScript | Responsive FORME catalog, detail pages, client filtering/sorting, loading, empty and error states |
+| API | Python, FastAPI, Pydantic | Request validation, authentication, authorization and product operations |
+| Persistence | SQLAlchemy, PostgreSQL | Store users and products; enforce database constraints |
+| Schema changes | Alembic | Apply versioned database migrations |
+| API contract | OpenAPI 3.1, Swagger UI, ReDoc, openapi-typescript, openapi-fetch | Describe endpoints, explore requests and generate frontend types |
+| Local runtime | Docker Compose, uv, npm | Start services and install locked dependencies |
+| Delivery | GitHub Actions, Dependabot | Run verification and propose dependency updates |
+
+The application follows a modular monolith approach. It has separate frontend and API processes, but the backend is one application with modules, not a fleet of microservices. This keeps transactions and development manageable at the project's current scale.
+
+## Catalog request flow
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant N as Next.js server
+    participant F as FastAPI
+    participant D as PostgreSQL
+    B->>N: Open catalog or product page
+    N->>F: GET products through typed API client
+    F->>D: Query products with SQLAlchemy
+    D-->>F: Product records
+    F-->>N: JSON with GBP price strings
+    N-->>B: Rendered storefront and product data
+    Note over B: Filter and sort the loaded catalog locally
+```
+
+Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching and a timeout. The first 100 products support local filtering; this is not yet a scalable search solution.
+
+## Authentication and data correctness
+
+Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on login. Login returns a JWT bearer token. Protected endpoints check the active user; product writes require an active admin. Public registration creates customers only. The frontend sign-in/session flow has not been built yet.
+
+Prices use Decimal / NUMERIC(12,2) and serialize as exact two-place strings in GBP. Frontend money logic uses integer pennies. Database constraints and API validation protect catalog values; future order totals must also be calculated by the backend.
+
+## Contract flow
+
+```mermaid
+flowchart LR
+    M[FastAPI routes and Pydantic models] --> O[OpenAPI snapshot]
+    O --> T[Generated TypeScript types]
+    T --> C[Next.js API client]
+    M --> S[Swagger UI and ReDoc]
+    O --> P[Postman import]
+```
+
+CI regenerates the snapshot and types to detect drift. Type generation provides compile-time checks, not runtime response validation.
+
+See [current architecture](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/architecture.md) and [API contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md).
