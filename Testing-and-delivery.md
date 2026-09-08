@@ -22,7 +22,13 @@ flowchart TD
     B --> R[Review exact passing commit]
     E --> R
     A --> R
-    R --> M[Squash merge]
+    P --> C[External Codex review]
+    C --> G{Latest commit clean and all threads resolved?}
+    G -->|No| X[Fix findings and request review again]
+    X --> C
+    G -->|Yes| R
+    R --> T[Verify issue acceptance criteria]
+    T --> M[Squash merge]
 ```
 
 ## Delivery board
@@ -31,12 +37,20 @@ flowchart TD
 
 ## PR workflow
 
-Use focused branches such as `feat/frontend-auth` and Conventional Commit subjects such as `feat(auth): add customer sign-in`. PR bodies include Summary, Jira ticket, Changes, Validation and Compatibility/operations. Write **No Jira ticket.** when none exists. Assign the owner and apply scope labels while preserving real authorship.
+Use focused branches such as `feat/frontend-auth` and Conventional Commit subjects such as `feat(auth): add customer sign-in`. PR bodies follow the [canonical template](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/.github/pull_request_template.md): Summary, Issue, optional Before / After, Acceptance criteria, Testing, Review, and optional Deployment / Compatibility. Use `Closes #N` for completed tickets and `Refs #N` for partial work. Assign the owner and apply scope labels while preserving real authorship. Request only Codex as reviewer; no Jira placeholder or human approval is needed.
 
-Repository skills document naming, ownership, backend/frontend work and maintenance. Changes are reviewed before merge; an implementation agent's review is explicitly **self-review**, not independent approval. Dependabot proposes updates; it does not receive an automatic merge bypass.
+Repository skills document naming, ownership, backend/frontend work and maintenance. Changes are reviewed before merge; an implementation agent's review is explicitly **self-review**, not independent approval. The owner's accepted external approval is a completed clean Codex review of the latest commit, with findings addressed and all discussions resolved. The [Codex review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md) turns bot evidence into an informational status. Missing or stale evidence stays pending; CI and ticket acceptance remain mandatory. Dependabot proposes updates; it does not receive an automatic merge bypass.
 
 ## Build is not deployment
 
 The frontend CI produces an artifact after browser tests pass. Azure deployment is not configured. Required-check branch protection is also a separate repository control, not something workflow YAML automatically enforces.
 
 See [CI details](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/ci.md), [contributor guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/CONTRIBUTING.md), [security policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/SECURITY.md), and [live Actions runs](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions).
+
+## Review progress
+
+The informational PR status named **Codex review** shows a pending indicator and reason while waiting for a review, fixes or clean confirmation. It becomes successful only after its evidence checks pass, but is not sufficient authorization to merge. This is a status indicator, not a percentage estimate. Comment events and a scheduled refresh update it; GitHub may delay scheduled runs. A clean review does not prove a project is production-ready. The shipping agent verifies the task, CI and the reviewed commit before merging without bypassing protection.
+
+## Deferred enforcement
+
+The owner merged #37 and authorized completing #35 with remaining enforcement work deferred to [#38](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/38) in Backlog. A new PR can inherit an old status attached to the same SHA. The status therefore remains informational; safe PR-specific enforcement, protection coverage and recovery verification are not yet delivered. Existing CI and conversation protections remain, with no human approval count. This delivery-specific exception is not a blanket waiver of external review for future PRs.
