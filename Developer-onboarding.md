@@ -25,7 +25,7 @@ npm run dev
 
 These links refer to **the reader's own computer**, and require the services to be running. They are not public deployments.
 
-- [Storefront](http://localhost:3000)
+- [Storefront](http://127.0.0.1:3000)
 - [Swagger UI](http://localhost:8000/docs)
 - [ReDoc](http://localhost:8000/redoc)
 - [OpenAPI JSON](http://localhost:8000/openapi.json)
@@ -47,3 +47,7 @@ In Postman, import the running `/openapi.json` URL or download the [checked-in s
 Product writes require an admin created through the explicit CLI; public signup does not grant admin permissions. See the [complete API walkthrough and troubleshooting](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md) and [safe demo/admin setup](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/demo.md).
 
 If a port is occupied, inspect its owner instead of stopping another service. Compose supports DB_PORT and API_PORT overrides; host database settings and client URLs must match. Do not delete volumes as a startup workaround.
+
+## Browser sessions
+
+For local session handlers, copy frontend/.env.example to frontend/.env.local and use http://127.0.0.1:3000, matching APP_ORIGIN exactly. The Next.js server handles credentials and cookies; account forms are still planned. The [session guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) documents endpoints and failure behavior.

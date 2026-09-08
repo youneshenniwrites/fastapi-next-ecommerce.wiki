@@ -35,7 +35,7 @@ Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching a
 
 ## Authentication and data correctness
 
-Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on login. Login returns a JWT bearer token. Protected endpoints check the active user; product writes require an active admin. Public registration creates customers only. The frontend sign-in/session flow has not been built yet.
+Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on login. Login returns a JWT bearer token. Protected endpoints check the active user; product writes require an active admin. Public registration creates customers only. Next.js now provides server-mediated login, profile and logout handlers. The bearer token is stored in a host-only HttpOnly cookie; FastAPI remains authoritative for active-user checks and expiry. Account screens remain in tickets #25–27.
 
 Prices use Decimal / NUMERIC(12,2) and serialize as exact two-place strings in GBP. Frontend money logic uses integer pennies. Database constraints and API validation protect catalog values; future order totals must also be calculated by the backend.
 
@@ -53,3 +53,7 @@ flowchart LR
 CI regenerates the snapshot and types to detect drift. Type generation provides compile-time checks, not runtime response validation.
 
 See [current architecture](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/architecture.md) and [API contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md).
+
+## Customer session boundary
+
+PR #41 adds POST `/api/session/login`, GET `/api/session/me` and POST `/api/session/logout`. Mutations require the exact configured APP_ORIGIN; private responses are not cached. HTTPS uses Secure cookies, and loopback HTTP requires explicit local configuration. Logout clears the browser cookie but does not revoke a copied JWT. See the [session design and configuration](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md).
