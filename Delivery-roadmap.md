@@ -30,7 +30,7 @@ remaining shopping journey is complete.
 2. **Persistent carts:** ownership, quantity changes, removal and stock checks across API and UI.
 3. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests. Build these protections with checkout.
 4. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.
-5. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are in PR #49; frontend previews remain #45. Azure migration remains optional future #31.
+5. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); frontend previews remain #45. Azure migration remains optional future #31.
 6. **Interview package:** keep diagrams, decisions, test evidence and the demo walkthrough aligned with what actually works.
 
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.

@@ -4,6 +4,8 @@
 
 [Production storefront](https://forme-ecommerce.vercel.app) · [Production Swagger](https://forme-api-production.vercel.app/docs) · [Production OpenAPI](https://forme-api-production.vercel.app/openapi.json). For experiments and fictional registrations, prefer the separate development environment below.
 
+The API root `/` currently returns FastAPI’s `Not Found` response because there is no homepage route. Use `/docs` for Swagger or `/health` for liveness; the storefront is a separate project.
+
 ## Hosted development environment
 
 Use the [development storefront](https://forme-ecommerce-development.vercel.app) and [Swagger UI](https://forme-api-development.vercel.app/docs) without installing Docker. Import [the hosted OpenAPI contract](https://forme-api-development.vercel.app/openapi.json) into Postman and set the API base URL to `https://forme-api-development.vercel.app`. Use fictional accounts only. These free services can take longer on the first request.

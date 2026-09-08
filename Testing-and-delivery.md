@@ -43,7 +43,7 @@ Repository skills document naming, ownership, backend/frontend work and maintena
 
 ## Build is not deployment
 
-The frontend CI produces an artifact after browser tests pass. Vercel hosts development and production, backed by isolated Neon databases. The first production release was deployed from reviewed main through the CLI. GitHub-driven production CD is in PR #49 and PR previews remain #45; passing CI alone does not deploy the application until the delivery workflow is merged and verified. Required-check branch protection is also a separate repository control, not something workflow YAML automatically enforces.
+The frontend CI produces an artifact after browser tests pass. Vercel hosts development and production, backed by isolated Neon databases. The first production release was deployed from reviewed main through the CLI. GitHub-driven production CD is merged and verified through PRs #49–50. PR previews remain #45. The first [successful automatic release](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/34262932296) deployed main 88c4ae4. Required-check branch protection is also a separate repository control, not something workflow YAML automatically enforces.
 
 See [CI details](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/ci.md), [contributor guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/CONTRIBUTING.md), [security policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/SECURITY.md), and [live Actions runs](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions).
 
@@ -54,3 +54,18 @@ The informational PR status named **Codex review** shows a pending indicator and
 ## Deferred enforcement
 
 The owner merged #37 and authorized completing #35 with remaining enforcement work deferred to [#38](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/38) in Backlog. A new PR can inherit an old status attached to the same SHA. The status therefore remains informational; safe PR-specific enforcement, protection coverage and recovery verification are not yet delivered. Existing CI and conversation protections remain, with no human approval count. This delivery-specific exception is not a blanket waiver of external review for future PRs.
+
+## Verified production sequence
+
+```mermaid
+flowchart LR
+    M[Merge reviewed PR to main] --> C[All main CI succeeds]
+    C --> G[Verify exact revision and previous deployment]
+    G --> D[Forward migrations]
+    D --> A[Deploy API and check database reads]
+    A --> F[Deploy storefront]
+    F --> S[Catalog and session-boundary smoke checks]
+    S --> P[Successful GitHub production deployment]
+```
+
+Production runs are serialized. Missing, failed, running or stale CI prevents release; already deployed revisions are skipped. Each Vercel invocation explicitly selects its component project and organization. The GitHub production environment and run summary expose the live URL. Failed releases do not automatically downgrade the database. See the [environment runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/deploy/environments/README.md) for secrets, token renewal, rollback and free-tier limitations.

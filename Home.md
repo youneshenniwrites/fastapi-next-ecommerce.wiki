@@ -2,7 +2,7 @@
 
 FORME is a fictional desk-accessories shop built as a senior software engineering portfolio. It demonstrates clear service responsibilities, precise money handling, an explicit API contract, reproducible setup, and automated verification.
 
-**Status as of 8 September 2026:** the catalog storefront and user/product API work. Development and production are live on Vercel with separate Neon PostgreSQL databases. The complete shopping journey remains planned. Automatic production delivery is being reviewed in PR #49.
+**Status as of 8 September 2026:** the catalog storefront and user/product API work. Development and production are live on Vercel with separate Neon PostgreSQL databases. The complete shopping journey remains planned. Production now deploys automatically after successful main CI (#49–50).
 
 [Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
 
