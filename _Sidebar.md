@@ -1,4 +1,4 @@
-## FORME handbook
+## VINDOR handbook
 
 - [Home](Home)
 - [Architecture and tools](Architecture-and-tools)

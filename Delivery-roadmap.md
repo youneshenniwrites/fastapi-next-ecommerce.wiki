@@ -5,7 +5,7 @@
 - Authentication repairs, secure hashing, active-user checks and admin-only product writes.
 - Precise GBP pricing, bounded product validation and database constraints.
 - Reproducible Docker/PostgreSQL setup, migrations and safe demo/admin bootstrap.
-- FORME Next.js catalog and product pages with filtering, responsive design and state handling.
+- VINDOR Next.js catalog and product pages with filtering, responsive design and state handling.
 - OpenAPI documentation, generated frontend types and Postman onboarding.
 - Backend/frontend CI, coverage, integration/browser checks and dependency auditing.
 - Contributor/security guidance, development skills, ownership and naming conventions.
@@ -17,7 +17,7 @@ board-only card **Delivered foundation — retrospective summary** has been arch
 this section preserves its historical context rather than representing it as an
 implementation ticket.
 
-It covered the authentication/catalog foundation, reproducible local setup, FORME
+It covered the authentication/catalog foundation, reproducible local setup, VINDOR
 storefront, OpenAPI onboarding, full-stack CI and Wiki. The card referenced merged
 PRs #1–5, #7–8, #12–20 and #23; consult the
 [repository PR history](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pulls?q=is%3Apr+is%3Amerged)

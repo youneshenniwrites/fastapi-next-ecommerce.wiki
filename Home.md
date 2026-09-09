@@ -1,14 +1,14 @@
-# FORME engineering handbook
+# VINDOR engineering handbook
 
-FORME is a fictional desk-accessories shop built as a senior software engineering portfolio. It demonstrates clear service responsibilities, precise money handling, an explicit API contract, reproducible setup, and automated verification.
+VINDOR is a fictional desk-accessories shop built as a senior software engineering portfolio. It demonstrates clear service responsibilities, precise money handling, an explicit API contract, reproducible setup, and automated verification.
 
-**Status as of 8 September 2026:** the catalog storefront and user/product API work. Development and production are live on Vercel with separate Neon PostgreSQL databases. The complete shopping journey remains planned. Production now deploys automatically after successful main CI (#49–50).
+**Status as of 9 September 2026:** the catalog storefront and user/product API work. Development and production are live on Vercel with separate Neon PostgreSQL databases. The complete shopping journey remains planned. Production now deploys automatically after successful main CI (#49–50).
 
 [Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
 
-[Open the production storefront](https://forme-ecommerce.vercel.app) · [Production Swagger docs](https://forme-api-production.vercel.app/docs)
+[Open the production storefront](https://vindor-ecommerce.vercel.app) · [Production Swagger docs](https://vindor-api-production.vercel.app/docs)
 
-[Try the development storefront](https://forme-ecommerce-development.vercel.app) · [Explore the development API](https://forme-api-development.vercel.app/docs)
+[Try the development storefront](https://vindor-ecommerce-development.vercel.app) · [Explore the development API](https://vindor-api-development.vercel.app/docs)
 
 ## Read the handbook
 
@@ -31,3 +31,6 @@ flowchart LR
 The browser renders the storefront; Next.js fetches catalog data from FastAPI. FastAPI validates requests and owns permissions, product prices and stock. PostgreSQL persists users and products.
 
 The repository's [versioned documentation](https://github.com/youneshenniwrites/fastapi-next-ecommerce/tree/main/docs) is the source of truth for commands and implementation details. This Wiki is the explanatory handbook; update its status alongside significant feature changes. Test counts below are a dated baseline, not a live dashboard.
+
+The storefront was renamed from FORME to VINDOR in PR #59. New VINDOR domains are available; the original FORME URLs
+remain available for compatibility. [Photography sources and licences](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/PHOTO_CREDITS.md) document the locally served WebP assets.

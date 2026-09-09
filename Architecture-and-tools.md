@@ -4,7 +4,7 @@
 
 | Component | Tools | Responsibility |
 | --- | --- | --- |
-| Storefront | Next.js App Router, React, TypeScript, Tailwind v4, shadcn/ui | Responsive FORME catalog, detail pages, client filtering/sorting, loading, empty and error states |
+| Storefront | Next.js App Router, React, TypeScript, Tailwind v4, shadcn/ui | Responsive VINDOR catalog, detail pages, client filtering/sorting, loading, empty and error states |
 | API | Python, FastAPI, Pydantic | Request validation, authentication, authorization and product operations |
 | Persistence | SQLAlchemy, PostgreSQL | Store users and products; enforce database constraints |
 | Schema changes | Alembic | Apply versioned database migrations |
@@ -70,10 +70,20 @@ flowchart LR
     Dev[Development frontend and API] --> DevDB[(Separate development database)]
 ```
 
-The public endpoints are [FORME](https://forme-ecommerce.vercel.app) and [Swagger](https://forme-api-production.vercel.app/docs). The initial production release uses reviewed main commit 4606e67. Hosted PostgreSQL can suspend idle compute; the API validates pooled connections before checkout to replace closed connections. It does not retry interrupted transactions or replay writes. Free quotas and cold starts remain demo limitations.
+The public endpoints are [VINDOR](https://vindor-ecommerce.vercel.app) and [Swagger](https://vindor-api-production.vercel.app/docs). The initial production release uses reviewed main commit 4606e67. Hosted PostgreSQL can suspend idle compute; the API validates pooled connections before checkout to replace closed connections. It does not retry interrupted transactions or replay writes. Free quotas and cold starts remain demo limitations.
 
 ## Frontend design system
 
-FORME uses Tailwind semantic tokens and editable shadcn components. Header/footer, section headings, product cards and details are shared compositions. Mobile navigation uses a Sheet with focus management; catalog tools use Input, Checkbox and NativeSelect. Lucide supplies consistent UI icons. Existing product/hero artwork is unchanged; no new hand-drawn SVGs were added. The migration is delivered in [#56](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/56).
+VINDOR uses Tailwind semantic tokens and editable shadcn components. Header/footer, section headings, product cards and details are shared compositions. Mobile navigation uses a Sheet with focus management; catalog tools use Input, Checkbox and NativeSelect. Lucide supplies consistent UI icons. Product/hero artwork was subsequently replaced with licensed local photography in #59. The migration is delivered in [#56](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/56).
 
 The [component guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/design-system.md) covers adding components with the pinned CLI, Tailwind Preflight after the completed page migration, server/client boundaries, accessibility and reduced motion. Frontend agent guidance points to the same rules.
+
+## Photography and identity
+
+VINDOR uses seven locally served, licensed WebP photographs, responsive image sizes,
+and a Lucide placeholder for unknown catalog names. Photos are representative of
+the fictional collection; sources and usage context are recorded in the repository
+[photo credits](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/PHOTO_CREDITS.md).
+Repository slug and database identifiers remain stable; original FORME domains
+remain aliases alongside the new VINDOR addresses. The
+public storefront, delivery board, Vercel projects and Neon project display names use VINDOR. Actual database names, roles and project IDs remain unchanged.

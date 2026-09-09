@@ -15,7 +15,7 @@ These are explanations of the current design and its tradeoffs, not claims that 
 
 ## Five-minute interview walkthrough
 
-1. **Purpose:** explain that FORME is a portfolio shop and identify the working catalog and API scope.
+1. **Purpose:** explain that VINDOR is a portfolio shop and identify the working catalog and API scope.
 2. **Architecture:** follow a catalog request from browser to Next.js, FastAPI and PostgreSQL using the architecture diagram.
 3. **Correctness:** demonstrate exact GBP prices, input validation and the difference between customer and admin authorization.
 4. **Evidence:** open Swagger, call the catalog, then show named CI stages and a browser-test report.

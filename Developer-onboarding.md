@@ -2,13 +2,13 @@
 
 ## Public demo
 
-[Production storefront](https://forme-ecommerce.vercel.app) · [Production Swagger](https://forme-api-production.vercel.app/docs) · [Production OpenAPI](https://forme-api-production.vercel.app/openapi.json). For experiments and fictional registrations, prefer the separate development environment below.
+[Production storefront](https://vindor-ecommerce.vercel.app) · [Production Swagger](https://vindor-api-production.vercel.app/docs) · [Production OpenAPI](https://vindor-api-production.vercel.app/openapi.json). For experiments and fictional registrations, prefer the separate development environment below.
 
 Opening either API domain root `/` redirects to `/docs` (Swagger UI), so Vercel dashboard domain links open interactive documentation. Use `/health` for liveness; the storefront is a separate project. Existing API endpoints and the OpenAPI contract are unchanged.
 
 ## Hosted development environment
 
-Use the [development storefront](https://forme-ecommerce-development.vercel.app) and [Swagger UI](https://forme-api-development.vercel.app/docs) without installing Docker. Import [the hosted OpenAPI contract](https://forme-api-development.vercel.app/openapi.json) into Postman and set the API base URL to `https://forme-api-development.vercel.app`. Use fictional accounts only. These free services can take longer on the first request.
+Use the [development storefront](https://vindor-ecommerce-development.vercel.app) and [Swagger UI](https://vindor-api-development.vercel.app/docs) without installing Docker. Import [the hosted OpenAPI contract](https://vindor-api-development.vercel.app/openapi.json) into Postman and set the API base URL to `https://vindor-api-development.vercel.app`. Use fictional accounts only. These free services can take longer on the first request.
 
 ## Run the local stack
 
@@ -61,3 +61,15 @@ If a port is occupied, inspect its owner instead of stopping another service. Co
 ## Browser sessions
 
 For local session handlers, copy frontend/.env.example to frontend/.env.local and use http://127.0.0.1:3000, matching APP_ORIGIN exactly. The Next.js server handles credentials and cookies; account forms are still planned. The [session guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) documents endpoints and failure behavior.
+
+## Domain compatibility
+
+Both VINDOR and retained FORME storefront domains are accepted through an explicit
+HTTPS origin allowlist. Session cookies remain host-only; sign in separately on
+each hostname. Development and production stay isolated. See the repository
+[environment guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/deploy/environments/README.md#vindor-domain-rollout).
+
+To roll back domain adoption, keep using the retained FORME addresses and remove
+the new alias from Vercel and APP_ORIGIN_ALIASES before redeploying. Do not change
+database identifiers or replay migrations backwards. Provider project names are
+display metadata; project IDs and credentials remain stable.

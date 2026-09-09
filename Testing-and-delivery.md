@@ -33,7 +33,7 @@ flowchart TD
 
 ## Delivery board
 
-[FORME engineering delivery](https://github.com/users/youneshenniwrites/projects/1) is linked to the repository. The repository's [delivery workflow](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery.md) defines ticket scope, board transitions, PR linkage and completion evidence. The board owns live status; this Wiki explains the system. Scheduled dependency review is not configured.
+[VINDOR engineering delivery](https://github.com/users/youneshenniwrites/projects/1) is linked to the repository. The repository's [delivery workflow](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery.md) defines ticket scope, board transitions, PR linkage and completion evidence. The board owns live status; this Wiki explains the system. Scheduled dependency review is not configured.
 
 ## PR workflow
 
