@@ -26,7 +26,7 @@ remaining shopping journey is complete.
 
 ## Next delivery sequence
 
-1. **Customer frontend authentication:** register, login, profile, logout and secure server-mediated session handling.
+1. **Customer account follow-ups:** profile/logout navigation and broader journey verification (#26–27). Registration/login forms and secure server-mediated sessions are implemented (#25/#64).
 2. **Persistent carts:** ownership, quantity changes, removal and stock checks across API and UI.
 3. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests. Build these protections with checkout.
 4. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.

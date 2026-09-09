@@ -60,7 +60,7 @@ If a port is occupied, inspect its owner instead of stopping another service. Co
 
 ## Browser sessions
 
-For local session handlers, copy frontend/.env.example to frontend/.env.local and use http://127.0.0.1:3000, matching APP_ORIGIN exactly. The Next.js server handles credentials and cookies; account forms are still planned. The [session guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) documents endpoints and failure behavior.
+For local session handlers, copy frontend/.env.example to frontend/.env.local and use http://127.0.0.1:3000, matching APP_ORIGIN exactly. The Next.js server handles credentials and cookies; registration and login forms are available at /register and /login. The [session guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) documents endpoints and failure behavior.
 
 ## Domain compatibility
 
@@ -73,3 +73,14 @@ To roll back domain adoption, keep using the retained FORME addresses and remove
 the new alias from Vercel and APP_ORIGIN_ALIASES before redeploying. Do not change
 database identifiers or replay migrations backwards. Provider project names are
 display metadata; project IDs and credentials remain stable.
+
+## Create a demo account
+
+Open [development registration](https://vindor-ecommerce-development.vercel.app/register),
+use a fictional email and a unique demo-only password (8–128 characters), then
+follow **Continue to sign in**. Successful sign-in returns to the collection.
+Duplicate registrations offer sign-in guidance; invalid credentials and service
+outages have separate messages. The API controls authentication and privileges.
+Profile and signed-in navigation remain #26. Do not expect password reset or
+email verification in this increment. Registration does not automatically retry
+if its response is uncertain.
