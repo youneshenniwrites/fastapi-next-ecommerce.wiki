@@ -84,3 +84,5 @@ outages have separate messages. The API controls authentication and privileges.
 Choose **My account** after signing in to view your email and membership date, then **Sign out** to end the browser session. Opening `/account` without a valid session shows a sign-in prompt. Do not expect password reset or
 email verification in this increment. Registration does not automatically retry
 if its response is uncertain.
+
+Account forms briefly stay disabled while their scripts load. If JavaScript is unavailable, the page explains how to enable it. Empty sign-in submissions focus the required field without sending a request; the header Sign in link does not reload an already-open login page.
