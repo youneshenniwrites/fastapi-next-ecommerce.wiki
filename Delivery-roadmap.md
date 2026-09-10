@@ -7,6 +7,7 @@
 - Reproducible Docker/PostgreSQL setup, migrations and safe demo/admin bootstrap.
 - VINDOR Next.js catalog and product pages with filtering, responsive design and state handling.
 - OpenAPI documentation, generated frontend types and Postman onboarding.
+- Complete registration → login → profile → logout journey, desktop/mobile verification and [account onboarding](Customer-accounts) (#27).
 - Backend/frontend CI, coverage, integration/browser checks and dependency auditing.
 - Contributor/security guidance, development skills, ownership and naming conventions.
 
@@ -26,12 +27,11 @@ remaining shopping journey is complete.
 
 ## Next delivery sequence
 
-1. **Customer account follow-up:** broader journey verification (#27). Registration/login, secure sessions and profile/logout navigation are implemented (#25/#64, #26/#66).
-2. **Persistent carts:** ownership, quantity changes, removal and stock checks across API and UI.
-3. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests. Build these protections with checkout.
-4. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.
-5. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); frontend previews remain #45. Azure migration remains optional future #31.
-6. **Interview package:** keep diagrams, decisions, test evidence and the demo walkthrough aligned with what actually works.
+1. **Persistent carts:** ownership, quantity changes, removal and stock checks across API and UI.
+2. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests. Build these protections with checkout.
+3. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.
+4. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); frontend previews remain #45. Azure migration remains optional future #31.
+5. **Interview package:** keep diagrams, decisions, test evidence and the demo walkthrough aligned with what actually works.
 
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.
 
