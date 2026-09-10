@@ -81,6 +81,6 @@ use a fictional email and a unique demo-only password (8–128 characters), then
 follow **Continue to sign in**. Successful sign-in returns to the collection.
 Duplicate registrations offer sign-in guidance; invalid credentials and service
 outages have separate messages. The API controls authentication and privileges.
-Profile and signed-in navigation remain #26. Do not expect password reset or
+Choose **My account** after signing in to view your email and membership date, then **Sign out** to end the browser session. Opening `/account` without a valid session shows a sign-in prompt. Do not expect password reset or
 email verification in this increment. Registration does not automatically retry
 if its response is uncertain.

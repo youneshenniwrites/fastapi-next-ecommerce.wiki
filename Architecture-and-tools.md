@@ -35,7 +35,7 @@ Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching a
 
 ## Authentication and data correctness
 
-Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on login. Login returns a JWT bearer token. Protected endpoints check the active user; product writes require an active admin. Public registration creates customers only. Next.js provides registration/login screens and server-mediated registration, login, profile and logout handlers. The bearer token is stored in a host-only HttpOnly cookie; FastAPI remains authoritative for active-user checks and expiry. Registration/login screens are delivered (#25 / #64). Profile/account navigation (#26) and complete journey verification (#27) remain planned.
+Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on login. Login returns a JWT bearer token. Protected endpoints check the active user; product writes require an active admin. Public registration creates customers only. Next.js provides registration/login screens and server-mediated registration, login, profile and logout handlers. The bearer token is stored in a host-only HttpOnly cookie; FastAPI remains authoritative for active-user checks and expiry. Registration/login screens are delivered (#25 / #64). Profile/account navigation and sign-out are delivered in #26 / #66. Broader journey verification remains #27.
 
 Prices use Decimal / NUMERIC(12,2) and serialize as exact two-place strings in GBP. Frontend money logic uses integer pennies. Database constraints and API validation protect catalog values; future order totals must also be calculated by the backend.
 
@@ -87,3 +87,7 @@ the fictional collection; sources and usage context are recorded in the reposito
 Repository slug and database identifiers remain stable; original FORME domains
 remain aliases alongside the new VINDOR addresses. The
 public storefront, delivery board, Vercel projects and Neon project display names use VINDOR. Actual database names, roles and project IDs remain unchanged.
+
+## Account page and navigation
+
+The `/account` page contains a public HTML shell; private email and membership date are fetched through the no-store session endpoint after load. Missing/expired sessions prompt sign-in; outages show a retry state. Hidden pages do not fetch profiles and discard existing snapshots. Visible pages revalidate on focus/restoration and every minute. Account navigation and authentication changes use full navigations to discard cached session UI. Logout clears the browser cookie without revoking copied JWTs. Tests cover these cases on desktop and mobile; see [the session design](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md).
