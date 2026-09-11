@@ -84,9 +84,9 @@ Each component change should record intended use, variants, interaction states a
 
 This initial handbook has no live component playground. Executable examples can be added later if needed; the component source remains the implementation reference.
 
-## Consistency update — PR #78, pending deployment
+## Consistency update — PR #78, deployed
 
-[PR #78](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/78) applies the following conventions. These describe the reviewed change in progress, not a claim that production has already changed.
+[PR #78](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/78) applies the following conventions. These conventions are deployed on the public storefront in main commit `d76f2a8f779e509afe8ce3fa04ead837d175fa5f`.
 
 - Buttons, inputs, checkboxes and select triggers share the 4px rounded-md token. Form fields/actions use 48px height; compact catalog search/sort use 40px. Images remain rectangular; panels may use 8px and decorative badges may be circular.
 - Use the shared warm keyboard outline; avoid stacking component rings on it. All interactive controls compose shadcn primitives.
@@ -94,4 +94,6 @@ This initial handbook has no live component playground. Executable examples can 
 - The homepage hero and approach render independently of the catalog request. Catalog skeletons match the two-column mobile/three-column desktop grid, 6:5 images and title/price/description positions. Product pages have their own image/text skeleton.
 - Inline account errors reserve space with a matching line height to avoid moving the submit control during correction.
 
-Verification includes existing account journeys, desktop/mobile sorting, control radius assertions, keyboard/accessibility checks, reduced-motion loading and failure/retry paths. The initial local suite passed 37 browser tests (two expected desktop skips) and 55 unit tests. Self-review subsequently found focus-utility conflicts, toolbar placeholder width differences and an error-line-height mismatch. These are fixed in 4a9012b; the exact account-correction regression passed six repeated desktop/mobile runs. Current-head full CI, external review and hosted verification are tracked on the PR.
+Verification includes existing account journeys, desktop/mobile sorting, control radius assertions, keyboard/accessibility checks, reduced-motion loading and failure/retry paths. Final main CI passed **55 unit tests and 37 browser tests**, with two expected desktop skips. Codex completed a clean review of `4a9012b`; its finding is resolved. [Production delivery](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/34601735352) successfully deployed the merged revision and verified database-backed catalog reads, API docs and session/origin checks.
+
+Hosted desktop/mobile checks confirmed shadcn keyboard sorting, no mobile horizontal overflow, and empty sign-in submission staying on `/login`, focusing email and displaying both validation messages. The input's computed radius is 4px and its focus outline is 2px. Comparable production screenshots were captured before and after release at 1440×1000 and 390×844 viewports. [Open VINDOR](https://vindor-ecommerce.vercel.app).
