@@ -1,0 +1,85 @@
+# VINDOR design system
+
+VINDOR uses Tailwind CSS v4 and locally owned shadcn/ui components. The visual identity is warm paper, forest green actions, restrained borders and editorial serif headings. This handbook documents the existing foundation as inspected on 11 September 2026; proposed patterns are explicitly marked.
+
+## Source of truth
+
+- [Implementation rules](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/design-system.md)
+- [Theme tokens and base styles](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/src/app/globals.css)
+- [Component source](https://github.com/youneshenniwrites/fastapi-next-ecommerce/tree/main/frontend/src/components/ui)
+- [Registry configuration](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/components.json): new-york style, CSS variables, React Server Components and Lucide.
+
+Use existing components before introducing another abstraction. shadcn components are editable code in this repository; upstream examples must be adapted and reviewed, not pasted wholesale. Follow [shadcn theming guidance](https://ui.shadcn.com/docs/theming) for semantic token pairs. Preserve the installed configuration rather than reinitialising the app with a newer default theme.
+
+## Foundations
+
+| Token | Current value | Role |
+| --- | --- | --- |
+| background | #faf9f6 | Paper page surface |
+| foreground | #25372e | Main text |
+| primary / primary-foreground | #304e3c / #ffffff | Main action and its text |
+| secondary | #e8ede4 | Sage supporting surface |
+| muted / muted-foreground | #e8e6df / #646b63 | Subtle surface and secondary text |
+| border | #dedfd7 | Separators and input borders |
+| ring | #9a572d | Keyboard focus |
+| destructive | #a12d27 | Error emphasis |
+
+Use semantic utilities such as `bg-primary text-primary-foreground`, not repeated hex values. These are the current values, not a claim that every possible pairing meets contrast requirements; verify the actual foreground/background and interaction state.
+
+Body typography uses Arial/Helvetica/sans-serif, 15px with relaxed line height. Editorial headings use Georgia. Radius tokens are sm 0.125rem, md 0.25rem and lg 0.5rem. Tailwind Preflight is enabled. There is no supported dark palette or dark-mode switch.
+
+For spacing and responsive layout, reuse the nearest existing page composition and Tailwind scale. A separate mandated spacing/type scale has not been implemented. Preserve readable mobile stacking, content order and keyboard access; avoid fixed desktop dimensions that overflow narrow screens.
+
+## Available components
+
+| Component | Intended use | States to preserve |
+| --- | --- | --- |
+| Button | Actions; buttonVariants on real navigation links | Focus, disabled, pending |
+| Input | Search and account fields | Label, focus, disabled, invalid |
+| Checkbox | In-stock filter | Label, checked, focus |
+| NativeSelect | Catalog sorting | Native keyboard/mobile selection |
+| Badge | Stock labels | Meaning conveyed in text |
+| Skeleton | Loading content inside a labelled status | Reduced motion |
+| Sheet | Mobile navigation | Accessible title, focus trap, Escape, close on navigation |
+
+SiteHeader, SiteFooter, SectionHeading, ProductCard and ProductDetails compose the storefront. A product card is an app component, not evidence that the shadcn Card primitive is installed. Generic Dialog, toast and Field components are not currently part of the local inventory; add them when a feature needs them.
+
+```tsx
+<Button type="submit" disabled={pending}>
+  {pending ? "Signing in…" : "Sign in"}
+</Button>
+```
+
+This is a usage illustration, not a complete form. Use anchors for navigation and buttons for actions; never nest interactive controls. Keep static composition on the server and isolate interactive client components.
+
+## Forms — approved next pattern, not implemented yet
+
+[Ticket #73](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/73) adopts [shadcn’s React Hook Form and Zod approach](https://ui.shadcn.com/docs/forms/react-hook-form): form state/submission in React Hook Form, schemas in Zod, and shadcn field/error presentation. The existing account form currently uses native constraints and React state.
+
+- Show clear inline errors after submission; revalidate corrections and focus the first invalid field.
+- Associate errors with inputs and expose invalid state to assistive technology. Do not communicate failure through colour alone.
+- Empty or invalid submission must not navigate, reload or call the API.
+- Preserve separate login/registration constraints, pre-hydration guards, pending state and server error handling. Never trim or log passwords.
+- Backend validation remains authoritative. Client schemas improve feedback rather than replacing API validation.
+
+Field components and library dependencies will be added and verified in that issue’s PR. Do not copy examples that log or toast credential values.
+
+## Product patterns
+
+Catalog pages must preserve loading, empty results, failure/retry, not-found and out-of-stock states. Account screens distinguish pending, guest, authenticated and unavailable states; follow [Customer accounts](Customer-accounts) for session boundaries.
+
+Cart interactions are planned in [#72](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/72), after the cart API. Their future controls should reuse these foundations, with accessible quantity/removal feedback and authoritative backend GBP totals. Do not present an unimplemented purchase action as functional.
+
+## Icons, imagery and accessibility
+
+Use named lucide-react imports. Hide decorative icons from assistive technology; give icon-only buttons accessible names. Never create custom SVG icons or product illustrations. Use local licensed photography and maintain [photo credits](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/PHOTO_CREDITS.md).
+
+Keep visible keyboard focus. Existing base rules use a 2px warm outline with 4px offset for links, buttons, inputs and selects. Respect reduced motion, verify contrast in normal/hover/pending/error states, and test keyboard interaction on desktop and mobile layouts. Automated accessibility checks complement manual checks; they are not an accessibility certification.
+
+## Extending and maintaining the system
+
+From frontend, use the pinned CLI command documented in the repository: `npx --no-install shadcn add COMPONENT`. Review generated source and dependencies, use the local `@/lib/utils` cn helper, and commit the lockfile with exact direct dependency versions. Add only components needed by the feature.
+
+Each component change should record intended use, variants, interaction states and relevant examples here or in versioned guidance. Run the applicable lint/type/unit/build/browser checks; capture desktop/mobile evidence and check keyboard, focus, errors and reduced motion. Use the normal issue, self-review, external Codex review and CI process for code changes. Update this page when the implemented inventory or conventions change.
+
+This initial handbook has no live component playground. Executable examples can be added later if needed; the component source remains the implementation reference.

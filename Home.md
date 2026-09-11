@@ -18,6 +18,8 @@ VINDOR is a fictional desk-accessories shop built as a senior software engineeri
 4. [Engineering decisions and interviews](Engineering-decisions-and-interviews) — tradeoffs and a five-minute walkthrough.
 5. [Delivery roadmap](Delivery-roadmap) — completed milestones and remaining work.
 
+[Design system](Design-system) — VINDOR tokens, shadcn components, accessibility and form conventions.
+
 ## System at a glance
 
 ```mermaid

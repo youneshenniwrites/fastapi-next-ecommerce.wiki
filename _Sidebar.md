@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Architecture and tools](Architecture-and-tools)
 - [Developer onboarding](Developer-onboarding)
+- [Design system](Design-system)
 - [Customer accounts](Customer-accounts)
 - [Testing and delivery](Testing-and-delivery)
 - [Engineering decisions and interviews](Engineering-decisions-and-interviews)
