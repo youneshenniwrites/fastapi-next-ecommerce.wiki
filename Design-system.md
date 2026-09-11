@@ -68,7 +68,7 @@ The PR includes field components, pinned library dependencies, schema tests and 
 
 Catalog pages must preserve loading, empty results, failure/retry, not-found and out-of-stock states. Account screens distinguish pending, guest, authenticated and unavailable states; follow [Customer accounts](Customer-accounts) for session boundaries.
 
-Cart interactions are planned in [#72](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/72), after the cart API. Their future controls should reuse these foundations, with accessible quantity/removal feedback and authoritative backend GBP totals. Do not present an unimplemented purchase action as functional.
+Cart interactions are delivered through [#72](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/72) on top of the cart API: an in-memory CartProvider fed by same-origin session handlers, add-to-cart controls, navigation count, and a cart page with quantity forms, removal and backend-provided subtotal. Controls reuse these foundations with accessible quantity/removal feedback and authoritative backend GBP totals. Do not present an unimplemented purchase action as functional.
 
 ## Icons, imagery and accessibility
 
