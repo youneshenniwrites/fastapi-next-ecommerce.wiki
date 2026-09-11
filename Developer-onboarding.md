@@ -88,3 +88,7 @@ if its response is uncertain.
 Account forms briefly stay disabled while their scripts load. If JavaScript is unavailable, the page explains how to enable it. Empty sign-in submissions focus the required field without sending a request; the header Sign in link does not reload an already-open login page.
 
 Follow the [complete customer account walkthrough](Customer-accounts) for the expected desktop/mobile flow, failure cases, reproducible tests and the distinction between browser cookies and Swagger/Postman tokens.
+
+## Cart API
+
+The persistent cart API is available in production following [PR #79](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/79). Its [migration and deployment completed successfully](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/34634233222). Use the [API walkthrough](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#explore-with-swagger) with your own fictional account on a local test stack to add, read and remove cart lines. See the [cart contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-api.md) for stock and concurrency semantics. Storefront cart controls are planned in #72; signing into Swagger is separate from the browser session.

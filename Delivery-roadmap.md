@@ -11,6 +11,8 @@
 - Backend/frontend CI, coverage, integration/browser checks and dependency auditing.
 - Contributor/security guidance, development skills, ownership and naming conventions.
 
+- Persistent signed-in cart API with ownership, stock-aware quantities, exact totals and database constraints (#71 / PR #79).
+
 ### Retrospective record
 
 The foundation above was completed before the Kanban board was created. The
@@ -27,7 +29,7 @@ remaining shopping journey is complete.
 
 ## Next delivery sequence
 
-1. **Persistent carts:** ownership, quantity changes, removal and stock checks across API and UI.
+1. **Cart storefront (#72):** add/update/remove controls and the customer journey using the delivered persistent cart API (#71 / PR #79). Checkout remains separate.
 2. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests. Build these protections with checkout.
 3. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.
 4. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); frontend previews remain #45. Azure migration remains optional future #31.

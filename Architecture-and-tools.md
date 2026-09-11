@@ -5,8 +5,8 @@
 | Component | Tools | Responsibility |
 | --- | --- | --- |
 | Storefront | Next.js App Router, React, TypeScript, Tailwind v4, shadcn/ui | Responsive VINDOR catalog, detail pages, client filtering/sorting, loading, empty and error states |
-| API | Python, FastAPI, Pydantic | Request validation, authentication, authorization and product operations |
-| Persistence | SQLAlchemy, PostgreSQL | Store users and products; enforce database constraints |
+| API | Python, FastAPI, Pydantic | Request validation, authentication, authorization, product operations and customer cart quantities |
+| Persistence | SQLAlchemy, PostgreSQL | Store users, products and cart lines; enforce database constraints |
 | Schema changes | Alembic | Apply versioned database migrations |
 | API contract | OpenAPI 3.1, Swagger UI, ReDoc, openapi-typescript, openapi-fetch | Describe endpoints, explore requests and generate frontend types |
 | Local runtime | Docker Compose, uv, npm | Start services and install locked dependencies |
@@ -91,3 +91,9 @@ public storefront, delivery board, Vercel projects and Neon project display name
 ## Account page and navigation
 
 The `/account` page contains a public HTML shell; private email and membership date are fetched through the no-store session endpoint after load. Missing/expired sessions prompt sign-in; outages show a retry state. Hidden pages do not fetch profiles and discard existing snapshots. Visible pages revalidate on focus/restoration and every minute. Guest sign-in links use client navigation without prefetching. Authenticated account navigation and successful login/logout use full navigations to discard cached session UI. Logout clears the browser cookie without revoking copied JWTs. Tests cover these cases on desktop and mobile; see [the session design](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md).
+
+## Persistent cart API
+
+Signed-in customers can read their saved cart, set absolute quantities and remove items through FastAPI. The database keys each line by customer and product; active-user authentication supplies ownership. Current backend prices determine exact GBP totals. Stock is not reserved: later shortages remain visible, reductions/removal remain allowed, and checkout must revalidate separately. PostgreSQL serializes customer cart writes and cascades deleted products out of carts.
+
+The API is delivered in [PR #79](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/79). Storefront controls remain #72. See the [versioned cart contract and transaction rules](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-api.md) for endpoint examples and validation.
