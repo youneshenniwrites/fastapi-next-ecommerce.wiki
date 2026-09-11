@@ -90,8 +90,8 @@ This initial handbook has no live component playground. Executable examples can 
 
 - Buttons, inputs, checkboxes and select triggers share the 4px rounded-md token. Form fields/actions use 48px height; compact catalog search/sort use 40px. Images remain rectangular; panels may use 8px and decorative badges may be circular.
 - Use the shared warm keyboard outline; avoid stacking component rings on it. All interactive controls compose shadcn primitives.
-- Catalog sorting uses shadcn Select. Keep its built-in viewport and scroll controls; do not nest another scroll panel in the popup. Use shadcn ScrollArea when a separate bounded scroll panel is required. Page scrolling remains native.
+- Catalog sorting uses shadcn Select. Keep its built-in viewport and scroll controls; do not nest another scroll panel in the popup. Use shadcn ScrollArea when a separate bounded scroll panel is required. Page scrolling remains native, without a global smooth-scroll animation on validation focus.
 - The homepage hero and approach render independently of the catalog request. Catalog skeletons match the two-column mobile/three-column desktop grid, 6:5 images and title/price/description positions. Product pages have their own image/text skeleton.
-- Inline account errors reserve space to avoid moving the submit control during correction.
+- Inline account errors reserve space with a matching line height to avoid moving the submit control during correction.
 
-Verification includes existing account journeys, desktop/mobile sorting, control radius assertions, keyboard/accessibility checks, reduced-motion loading and failure/retry paths. The local suite passed 37 browser tests (two expected desktop skips) and 55 unit tests. CI and hosted verification are tracked on the PR.
+Verification includes existing account journeys, desktop/mobile sorting, control radius assertions, keyboard/accessibility checks, reduced-motion loading and failure/retry paths. The initial local suite passed 37 browser tests (two expected desktop skips) and 55 unit tests. Self-review subsequently found focus-utility conflicts, toolbar placeholder width differences and an error-line-height mismatch. These are fixed in 4a9012b; the exact account-correction regression passed six repeated desktop/mobile runs. Current-head full CI, external review and hosted verification are tracked on the PR.
