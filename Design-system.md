@@ -37,12 +37,12 @@ For spacing and responsive layout, reuse the nearest existing page composition a
 | Button | Actions; buttonVariants on real navigation links | Focus, disabled, pending |
 | Input | Search and account fields | Label, focus, disabled, invalid |
 | Checkbox | In-stock filter | Label, checked, focus |
-| Select (PR #78) | Catalog sorting | Themed popup, keyboard selection, Escape and scrolling |
+| Select | Catalog sorting | Themed popup, keyboard selection, Escape and scrolling |
 | Badge | Stock labels | Meaning conveyed in text |
 | Skeleton | Loading content inside a labelled status | Reduced motion |
 | Sheet | Mobile navigation | Accessible title, focus trap, Escape, close on navigation |
 
-SiteHeader, SiteFooter, SectionHeading, ProductCard and ProductDetails compose the storefront. A product card is an app component, not evidence that the shadcn Card primitive is installed. Generic Dialog and toast components are not currently part of the local inventory; add them when a feature needs them. Field, Label and Separator are added in PR #75.
+SiteHeader, SiteFooter, SectionHeading, ProductCard and ProductDetails compose the storefront. A product card is an app component, not evidence that the shadcn Card primitive is installed. Generic Dialog and toast components are not currently part of the local inventory; add them when a feature needs them. Field, Label and Separator were delivered in PR #75; account forms use React Hook Form, Zod and shadcn FieldError for validation feedback.
 
 ```tsx
 <Button type="submit" disabled={pending}>
