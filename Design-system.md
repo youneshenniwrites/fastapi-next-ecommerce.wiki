@@ -42,7 +42,7 @@ For spacing and responsive layout, reuse the nearest existing page composition a
 | Skeleton | Loading content inside a labelled status | Reduced motion |
 | Sheet | Mobile navigation | Accessible title, focus trap, Escape, close on navigation |
 
-SiteHeader, SiteFooter, SectionHeading, ProductCard and ProductDetails compose the storefront. A product card is an app component, not evidence that the shadcn Card primitive is installed. Generic Dialog, toast and Field components are not currently part of the local inventory; add them when a feature needs them.
+SiteHeader, SiteFooter, SectionHeading, ProductCard and ProductDetails compose the storefront. A product card is an app component, not evidence that the shadcn Card primitive is installed. Generic Dialog and toast components are not currently part of the local inventory; add them when a feature needs them. Field, Label and Separator are added in PR #75.
 
 ```tsx
 <Button type="submit" disabled={pending}>
@@ -52,9 +52,9 @@ SiteHeader, SiteFooter, SectionHeading, ProductCard and ProductDetails compose t
 
 This is a usage illustration, not a complete form. Use anchors for navigation and buttons for actions; never nest interactive controls. Keep static composition on the server and isolate interactive client components.
 
-## Forms — approved next pattern, not implemented yet
+## Forms — React Hook Form and Zod
 
-[Ticket #73](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/73) adopts [shadcn’s React Hook Form and Zod approach](https://ui.shadcn.com/docs/forms/react-hook-form): form state/submission in React Hook Form, schemas in Zod, and shadcn field/error presentation. The existing account form currently uses native constraints and React state.
+[PR #75](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/75) implements [shadcn’s React Hook Form and Zod approach](https://ui.shadcn.com/docs/forms/react-hook-form): form state/submission in React Hook Form, schemas in Zod, and shadcn field/error presentation. The implementation uses useForm, zodResolver and shadcn Field, FieldLabel and FieldError. Native attributes remain semantic safeguards; noValidate lets the libraries provide inline feedback. Merge and hosted rollout are pending as of this update.
 
 - Show clear inline errors after submission; revalidate corrections and focus the first invalid field.
 - Associate errors with inputs and expose invalid state to assistive technology. Do not communicate failure through colour alone.
@@ -62,7 +62,7 @@ This is a usage illustration, not a complete form. Use anchors for navigation an
 - Preserve separate login/registration constraints, pre-hydration guards, pending state and server error handling. Never trim or log passwords.
 - Backend validation remains authoritative. Client schemas improve feedback rather than replacing API validation.
 
-Field components and library dependencies will be added and verified in that issue’s PR. Do not copy examples that log or toast credential values.
+The PR includes field components, pinned library dependencies, schema tests and desktop/mobile browser verification (55 unit tests and 37 browser tests passed locally; two expected desktop skips). Do not copy examples that log or toast credential values.
 
 ## Product patterns
 
