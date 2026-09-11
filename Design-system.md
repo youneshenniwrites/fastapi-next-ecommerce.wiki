@@ -54,7 +54,7 @@ This is a usage illustration, not a complete form. Use anchors for navigation an
 
 ## Forms — React Hook Form and Zod
 
-[PR #75](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/75) implements [shadcn’s React Hook Form and Zod approach](https://ui.shadcn.com/docs/forms/react-hook-form): form state/submission in React Hook Form, schemas in Zod, and shadcn field/error presentation. The implementation uses useForm, zodResolver and shadcn Field, FieldLabel and FieldError. Native attributes remain semantic safeguards; noValidate lets the libraries provide inline feedback. Merge and hosted rollout are pending as of this update.
+[PR #75](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/75) implements [shadcn’s React Hook Form and Zod approach](https://ui.shadcn.com/docs/forms/react-hook-form): form state/submission in React Hook Form, schemas in Zod, and shadcn field/error presentation. The implementation uses useForm, zodResolver and shadcn Field, FieldLabel and FieldError. Native attributes remain semantic safeguards; noValidate lets the libraries provide inline feedback. PR #75 is merged and production delivery run 34598109776 completed; hosted inline validation has been verified.
 
 - Show clear inline errors after submission; revalidate corrections and focus the first invalid field.
 - Associate errors with inputs and expose invalid state to assistive technology. Do not communicate failure through colour alone.
