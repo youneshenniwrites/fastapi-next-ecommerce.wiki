@@ -37,7 +37,7 @@ For spacing and responsive layout, reuse the nearest existing page composition a
 | Button | Actions; buttonVariants on real navigation links | Focus, disabled, pending |
 | Input | Search and account fields | Label, focus, disabled, invalid |
 | Checkbox | In-stock filter | Label, checked, focus |
-| NativeSelect | Catalog sorting | Native keyboard/mobile selection |
+| Select (PR #78) | Catalog sorting | Themed popup, keyboard selection, Escape and scrolling |
 | Badge | Stock labels | Meaning conveyed in text |
 | Skeleton | Loading content inside a labelled status | Reduced motion |
 | Sheet | Mobile navigation | Accessible title, focus trap, Escape, close on navigation |
@@ -83,3 +83,15 @@ From frontend, use the pinned CLI command documented in the repository: `npx --n
 Each component change should record intended use, variants, interaction states and relevant examples here or in versioned guidance. Run the applicable lint/type/unit/build/browser checks; capture desktop/mobile evidence and check keyboard, focus, errors and reduced motion. Use the normal issue, self-review, external Codex review and CI process for code changes. Update this page when the implemented inventory or conventions change.
 
 This initial handbook has no live component playground. Executable examples can be added later if needed; the component source remains the implementation reference.
+
+## Consistency update — PR #78, pending deployment
+
+[PR #78](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/78) applies the following conventions. These describe the reviewed change in progress, not a claim that production has already changed.
+
+- Buttons, inputs, checkboxes and select triggers share the 4px rounded-md token. Form fields/actions use 48px height; compact catalog search/sort use 40px. Images remain rectangular; panels may use 8px and decorative badges may be circular.
+- Use the shared warm keyboard outline; avoid stacking component rings on it. All interactive controls compose shadcn primitives.
+- Catalog sorting uses shadcn Select. Keep its built-in viewport and scroll controls; do not nest another scroll panel in the popup. Use shadcn ScrollArea when a separate bounded scroll panel is required. Page scrolling remains native.
+- The homepage hero and approach render independently of the catalog request. Catalog skeletons match the two-column mobile/three-column desktop grid, 6:5 images and title/price/description positions. Product pages have their own image/text skeleton.
+- Inline account errors reserve space to avoid moving the submit control during correction.
+
+Verification includes existing account journeys, desktop/mobile sorting, control radius assertions, keyboard/accessibility checks, reduced-motion loading and failure/retry paths. The local suite passed 37 browser tests (two expected desktop skips) and 55 unit tests. CI and hosted verification are tracked on the PR.
