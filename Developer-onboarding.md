@@ -92,3 +92,17 @@ Follow the [complete customer account walkthrough](Customer-accounts) for the ex
 ## Cart API
 
 The persistent cart API is available in production following [PR #79](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/79). Its [migration and deployment completed successfully](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/34634233222). Use the [API walkthrough](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#explore-with-swagger) with your own fictional account on a local test stack to add, read and remove cart lines. See the [cart contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-api.md) for stock and concurrency semantics. Storefront cart controls are in delivery in #72; signing into Swagger is separate from the browser session.
+
+## Framework guidance for coding agents
+
+Read repository `AGENTS.md` and the relevant `.agents/skills/*/SKILL.md` before
+changing code. [Framework agent guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/framework-agent-guidance.md)
+records the official Next.js and FastAPI sources, version-matched documentation
+lookup, and the project boundaries. This workflow was added in
+[PR #83](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/83).
+
+Keep FastAPI authoritative for authentication, ownership, stock and prices. Use
+the installed Next.js documentation for framework APIs rather than copying an
+unverified tutorial. Make small, coherent Conventional Commits with relevant
+checks, push verified milestones within authorization, and obtain fresh review
+for the final commit before merge.
