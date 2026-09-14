@@ -1,8 +1,9 @@
 # Customer account journey
 
 The account milestone covers registration, sign-in, private profile navigation and
-sign-out. Cart, checkout, payments, password recovery and email verification are
-separate work. Use the [delivery board](https://github.com/users/youneshenniwrites/projects/1)
+sign-out. The signed-in [cart storefront](Cart-storefront) is delivered as well.
+Checkout, payments, password recovery and email verification are separate work.
+Use the [delivery board](https://github.com/users/youneshenniwrites/projects/1)
 for their current status.
 
 ## Walk through the demo
