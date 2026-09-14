@@ -17,6 +17,8 @@ The verified baseline through PR #23 includes **79 backend tests, four frontend 
 
 The `PR coverage comparison` workflow tests the exact pull-request head and its Git merge base with each revision's locked dependencies, then compares compatible backend/frontend totals and coverage of changed measured executable lines. Missing or incompatible baselines are reported as unavailable without inferring a pass, and failed head tests fail the job. Comparison summaries and reports are retained for 14 days as supporting evidence alongside existing thresholds. See [coverage comparisons](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/coverage-comparison.md).
 
+Regression gates build on the comparison: line and branch coverage may decline by at most 0.5 percentage points against a compatible baseline, and changed measured executable lines require 90% coverage. Ratios use exact arithmetic before display rounding. An unavailable baseline skips only the total comparison; the changed-line gate still applies. See [coverage regression policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/coverage.md#regression-policy).
+
 ```mermaid
 flowchart TD
     P[Pull request] --> B[Backend quality, PostgreSQL and container checks]
