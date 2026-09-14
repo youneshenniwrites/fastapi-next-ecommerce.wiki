@@ -13,6 +13,10 @@
 
 The verified baseline through PR #23 includes **79 backend tests, four frontend unit tests and six browser tests**. Backend coverage has an 85% minimum. Frontend unit coverage focuses on catalog/money logic; browser tests exercise rendering and API integration. Counts alone do not establish production readiness.
 
+## PR coverage comparisons
+
+The `PR coverage comparison` workflow tests the exact pull-request head and its Git merge base with each revision's locked dependencies, then compares compatible backend/frontend totals and coverage of changed measured executable lines. Missing or incompatible baselines are reported as unavailable without inferring a pass, and failed head tests fail the job. Comparison summaries and reports are retained for 14 days as supporting evidence alongside existing thresholds. See [coverage comparisons](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/coverage-comparison.md).
+
 ```mermaid
 flowchart TD
     P[Pull request] --> B[Backend quality, PostgreSQL and container checks]
