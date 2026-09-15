@@ -13,6 +13,8 @@
 
 - Persistent signed-in cart API with ownership, stock-aware quantities, exact totals and database constraints (#71 / PR #79).
 - Signed-in cart storefront: add/update/remove controls, persistence and account isolation with desktop/mobile verification and [customer walkthrough](Cart-storefront) (#72 / PR #80).
+- Public-demo abuse throttling: fixed-window 429s on auth/write endpoints with documented limits and headers (#109, eviction follow-up #115).
+- Development auto-delivery from verified main revisions, mirroring the production gate (#108, hostname fix #113).
 
 ### Retrospective record
 
@@ -32,7 +34,7 @@ remaining shopping journey is complete.
 
 1. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests. Build these protections with checkout.
 2. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.
-3. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); frontend previews remain #45. Azure migration remains optional future #31.
+3. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); automatic development delivery from verified main revisions mirrors that gate (#108, hostname fix #113). Frontend previews remain #45. Azure migration remains optional future #31.
 4. **Interview package:** keep diagrams, decisions, test evidence and the demo walkthrough aligned with what actually works.
 
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.

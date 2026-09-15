@@ -2,7 +2,7 @@
 
 VINDOR is a fictional desk-accessories shop built as a senior software engineering portfolio. It demonstrates clear service responsibilities, precise money handling, an explicit API contract, reproducible setup, and automated verification.
 
-**Status as of 14 September 2026:** the catalog storefront, registration/login screens, private account page, signed-in [cart storefront](Cart-storefront) and user/product/cart API work. Development and production are live on Vercel with separate Neon PostgreSQL databases. Checkout and payments remain planned. Production now deploys automatically after successful main CI (#49–50).
+**Status as of 15 September 2026:** the catalog storefront, registration/login screens, private account page, signed-in [cart storefront](Cart-storefront) and user/product/cart API work. Development and production are live on Vercel with separate Neon PostgreSQL databases, with automatic delivery from verified main revisions for both environments. Abusive auth/write request rates are throttled with 429 responses. Checkout and payments remain planned. Production now deploys automatically after successful main CI (#49–50).
 
 [Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
 

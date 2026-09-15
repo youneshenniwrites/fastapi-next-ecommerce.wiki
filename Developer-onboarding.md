@@ -91,7 +91,7 @@ Follow the [complete customer account walkthrough](Customer-accounts) for the ex
 
 ## Cart API
 
-The persistent cart API is available in production following [PR #79](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/79). Its [migration and deployment completed successfully](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/34634233222). Use the [API walkthrough](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#explore-with-swagger) with your own fictional account on a local test stack to add, read and remove cart lines. See the [cart contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-api.md) for stock and concurrency semantics. Storefront cart controls are in delivery in #72; signing into Swagger is separate from the browser session.
+The persistent cart API is available in production following [PR #79](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/79). Its [migration and deployment completed successfully](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/34634233222). Use the [API walkthrough](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#explore-with-swagger) with your own fictional account on a local test stack to add, read and remove cart lines. See the [cart contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-api.md) for stock and concurrency semantics. Storefront cart controls are delivered in [PR #80](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/80) (#72); signing into Swagger is separate from the browser session.
 
 ## Framework guidance for coding agents
 
