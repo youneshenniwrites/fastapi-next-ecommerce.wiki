@@ -15,6 +15,7 @@
 - Signed-in cart storefront: add/update/remove controls, persistence and account isolation with desktop/mobile verification and [customer walkthrough](Cart-storefront) (#72 / PR #80).
 - Public-demo abuse throttling: fixed-window 429s on auth/write endpoints with documented limits and headers (#109, eviction follow-up #115).
 - Development auto-delivery from verified main revisions, mirroring the production gate (#108, hostname fix #113).
+- Application observability: Sentry error/tracing SDKs in the API and storefront with scrubbing and quota guardrails (#121, backend #122, frontend #123); live development evidence lands once the owner provides DSNs.
 
 ### Retrospective record
 

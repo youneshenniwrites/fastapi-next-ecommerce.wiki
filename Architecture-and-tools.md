@@ -97,3 +97,7 @@ The `/account` page contains a public HTML shell; private email and membership d
 Signed-in customers can read their saved cart, set absolute quantities and remove items through FastAPI. The database keys each line by customer and product; active-user authentication supplies ownership. Current backend prices determine exact GBP totals. Stock is not reserved: later shortages remain visible, reductions/removal remain allowed, and checkout must revalidate separately. PostgreSQL serializes customer cart writes and cascades deleted products out of carts.
 
 The API is delivered in [PR #79](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/79). Storefront controls are delivered in [PR #80](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/80) (#72). See the [versioned cart contract and transaction rules](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-api.md) for endpoint examples and validation.
+
+## Observability
+
+Errors, traces, logs, and metrics flow to Sentry on the free Developer plan once DSNs are configured; without them both runtimes stay silent. Sampling, quota guardrails, and privacy scrubbing (auth headers, credential headers, sensitive body/query keys, user PII) are documented in the [versioned runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md). The browser key is public by design; all other DSNs are server-only environment variables.
