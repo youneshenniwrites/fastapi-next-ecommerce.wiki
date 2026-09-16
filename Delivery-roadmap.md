@@ -33,10 +33,11 @@ remaining shopping journey is complete.
 
 ## Next delivery sequence
 
-1. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests. Build these protections with checkout.
+1. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests, refined into #118 → #119 → #120. Build these protections with checkout.
 2. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.
 3. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); automatic development delivery from verified main revisions mirrors that gate (#108, hostname fix #113). Frontend previews remain #45. Azure migration remains optional future #31.
 4. **Interview package:** keep diagrams, decisions, test evidence and the demo walkthrough aligned with what actually works.
+5. **Enterprise readiness:** security hardening, reliability, and scale/compliance phases tracked in [epic #125](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/125), with scoped tickets for security headers (#126), password reset (#127), refunds (#128), SLOs (#129), restore drills (#130), and the WCAG audit (#131).
 
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.
 
