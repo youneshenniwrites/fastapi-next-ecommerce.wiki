@@ -34,8 +34,8 @@ remaining shopping journey is complete.
 
 ## Next delivery sequence
 
-The owner-approved [portfolio completion plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/docs/portfolio-completion/docs/plans/portfolio-completion.md)
-(PR #157, proposed repository change) records the working sequence. [Tracking issue #155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)
+The owner-approved [portfolio completion plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
+(merged in PR #157) records the working sequence. [Tracking issue #155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)
 owns live status and evidence.
 
 1. Storefront rate-limit handling (#156), cart recovery (#89), and limiter trust.
