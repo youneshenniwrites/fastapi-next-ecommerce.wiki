@@ -16,7 +16,7 @@
 - Public-demo abuse throttling: fixed-window 429s on auth/write endpoints with documented limits and headers (#109, eviction follow-up #115).
 - Development auto-delivery from verified main revisions, mirroring the production gate (#108, hostname fix #113).
 - Application observability: Sentry error/tracing SDKs in the API and storefront with scrubbing and quota guardrails (#121, backend #122, frontend #123); live development evidence lands once the owner provides DSNs.
-- Typed SQLAlchemy 2.0 models across the API with identical schema (no migration change), plus the published framework audit with P1/P2 fixes merged (#132, #133, #84 findings).
+- Typed SQLAlchemy 2.0 models across the API with identical schema (no migration change), plus the framework audit (#132/#133); its refresh-import and infrastructure-provider classifications were corrected during the September 19 audit.
 
 ### Retrospective record
 
