@@ -11,7 +11,7 @@
 | Frontend browser | Production build, Playwright desktop/mobile, axe accessibility and fault scenarios | Reports, traces, screenshots, standalone build |
 | Dependency auditing | Python and npm audits on changes and a schedule | Audit reports |
 
-The verified baseline through PR #23 includes **79 backend tests, four frontend unit tests and six browser tests**. Backend coverage has an 85% minimum. Frontend unit coverage focuses on catalog/money logic; browser tests exercise rendering and API integration. Counts alone do not establish production readiness.
+The verified baseline through PR #23 includes **79 backend tests, four frontend unit tests and six browser tests**. Backend coverage has an 85% minimum. Current frontend unit coverage includes libraries and selected components, not the whole UI; browser tests exercise rendering and API integration. Counts alone do not establish production readiness.
 
 ## PR coverage comparisons
 
@@ -57,7 +57,7 @@ See [CI details](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blo
 
 The informational PR status named **Codex review** shows a pending indicator and reason while waiting for a review, fixes or clean confirmation. It becomes successful only after its evidence checks pass, but is not sufficient authorization to merge. This is a status indicator, not a percentage estimate. Comment events and a scheduled refresh update it; GitHub may delay scheduled runs. A clean review does not prove a project is production-ready. The shipping agent verifies the task, CI and the reviewed commit before merging without bypassing protection.
 
-Operational note (16 September 2026): Codex code reviews are disabled until 19 September 2026 (usage limits). During the outage, PRs proceed on CodeRabbit review plus self-review with all required CI passing and an explicitly recorded owner-authorized exception — never described as clean reviews. See the [review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md).
+Review activity resumed on 19 September 2026. Retire the date-bound outage instruction: each new PR requires normal current-head evidence, and old owner exceptions are not standing merge authorization. A completed result after merge does not prove pre-merge approval. See the [review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md).
 
 ## Deferred enforcement
 

@@ -34,11 +34,18 @@ remaining shopping journey is complete.
 
 ## Next delivery sequence
 
-1. **Orders and checkout:** backend-owned totals, price snapshots, atomic inventory changes, idempotency and concurrent last-item tests, refined into #118 → #119 → #120. Build these protections with checkout.
-2. **Sandbox payments:** provider selection, verified webhooks, duplicate handling, cancellation and confirmation.
-3. **Free hosted demo:** development and production run on Vercel and Neon. Automatic production releases are verified (#46, PRs #49–50); automatic development delivery from verified main revisions mirrors that gate (#108, hostname fix #113). Frontend previews remain #45. Azure migration remains optional future #31.
-4. **Interview package:** keep diagrams, decisions, test evidence and the demo walkthrough aligned with what actually works.
-5. **Enterprise readiness:** security hardening, reliability, and scale/compliance phases tracked in [epic #125](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/125), with scoped tickets for security headers (#126), password reset (#127), refunds (#128), SLOs (#129), restore drills (#130), and the WCAG audit (#131).
+The owner-approved [portfolio completion plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/docs/portfolio-completion/docs/plans/portfolio-completion.md)
+(PR #157, proposed repository change) records the working sequence. [Tracking issue #155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)
+owns live status and evidence.
+
+1. Storefront rate-limit handling (#156), cart recovery (#89), and limiter trust.
+2. Telemetry privacy (#121) and compatible security headers (#126); credentials must not block independent work.
+3. Correct checkout (#118 → #119 → #120): draft records, atomic/idempotent placement, confirmation/history.
+4. Sandbox payments (#30), live monitoring acceptance (#121), and safe previews (#45).
+5. Verified hosted journey, disposable recovery evidence, focused accessibility and interview walkthrough.
+
+Azure and broader enterprise expansion remain deferred. Merged SDKs and skills
+are distinguished from operational verification and completed parent acceptance.
 
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.
 
