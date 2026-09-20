@@ -101,3 +101,18 @@ The API is delivered in [PR #79](https://github.com/youneshenniwrites/fastapi-ne
 ## Observability
 
 Errors, traces, logs, and metrics flow to Sentry on the free Developer plan once DSNs are configured; without them both runtimes stay silent. Sampling, quota guardrails, and privacy scrubbing (auth headers, credential headers, sensitive body/query keys, user PII) are documented in the [versioned runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md). The browser key is public by design; all other DSNs are server-only environment variables.
+
+
+## Rate-limit identity
+
+Authenticated cart/product write limits use the verified active customer ID after
+[PR #163](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/163)
+merged as `b47be4a`. Customers sharing frontend egress no longer share that write
+budget. Authentication/admin checks still apply. Counters remain per-process and
+resettable; this is not distributed protection.
+
+[VIN-158 / ISSUE #158](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/158)
+remains open for anonymous login/registration trust, test-threshold separation
+and hosted evidence. Merge is not proof of deployment. See the
+[canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
+for progress, not a separate Wiki checklist.
