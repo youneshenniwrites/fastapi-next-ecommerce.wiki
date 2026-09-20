@@ -41,7 +41,7 @@ maintain a duplicate checklist.
 
 Issue keys use VIN plus the actual GitHub issue number. **VIN-158 / ISSUE #158**
 is limiter identity work; **PR #163** implements its authenticated-write slice.
-See [Testing and delivery](Testing-and-delivery#naming-and-ownership) for naming.
+See [Testing and delivery](Testing-and-delivery#pr-workflow) for naming.
 
 Azure and broader enterprise expansion remain deferred. Merged SDKs and skills
 are distinguished from operational verification and completed parent acceptance.
