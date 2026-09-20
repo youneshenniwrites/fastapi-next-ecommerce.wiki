@@ -106,3 +106,12 @@ the installed Next.js documentation for framework APIs rather than copying an
 unverified tutorial. Make small, coherent Conventional Commits with relevant
 checks, push verified milestones within authorization, and obtain fresh review
 for the final commit before merge.
+
+
+## Ticket references
+
+Use `VIN-<GitHub issue number>` for issue keys and `PR #<number>` for pull
+requests. Begin PR titles and the first description line with the linked primary
+VIN issue. See [Testing and delivery](Testing-and-delivery) for examples and
+[CONTRIBUTING](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/CONTRIBUTING.md)
+for the versioned convention. Keep owner-facing replies concise.

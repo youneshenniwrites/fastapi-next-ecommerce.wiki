@@ -32,21 +32,20 @@ PRs #1–5, #7–8, #12–20 and #23; consult the
 for individual changes. This is a retrospective baseline, not a claim that the
 remaining shopping journey is complete.
 
-## Next delivery sequence
+## Current delivery plan
 
-The owner-approved [portfolio completion plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
-(merged in PR #157) records the working sequence. [Tracking issue #155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)
-owns live status and evidence.
+The [single portfolio completion plan and checklist](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
+owns the sequence, progress and blockers. [VIN-155 / ISSUE #155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)
+is the handoff/evidence index; the board owns workflow state. This Wiki does not
+maintain a duplicate checklist.
 
-1. Storefront rate-limit handling (#156), cart recovery (#89), and limiter trust.
-2. Telemetry privacy (#121) and compatible security headers (#126); credentials must not block independent work.
-3. Correct checkout (#118 → #119 → #120): draft records, atomic/idempotent placement, confirmation/history.
-4. Sandbox payments (#30), live monitoring acceptance (#121), and safe previews (#45).
-5. Verified hosted journey, disposable recovery evidence, focused accessibility and interview walkthrough.
+Issue keys use VIN plus the actual GitHub issue number. **VIN-158 / ISSUE #158**
+is limiter identity work; **PR #163** implements its authenticated-write slice.
+See [Testing and delivery](Testing-and-delivery#naming-and-ownership) for naming.
 
 Azure and broader enterprise expansion remain deferred. Merged SDKs and skills
 are distinguished from operational verification and completed parent acceptance.
 
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.
 
-Canonical planning: [portfolio objective](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio.md) and [implementation roadmap](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/roadmap.md).
+Background context: [portfolio objective](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio.md) and [implementation roadmap](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/roadmap.md).
