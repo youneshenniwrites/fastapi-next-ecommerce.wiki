@@ -81,3 +81,17 @@ flowchart LR
 ```
 
 Production runs are serialized. Missing, failed, running or stale CI prevents release; already deployed revisions are skipped. Each Vercel invocation explicitly selects its component project and organization. The GitHub production environment and run summary expose the live URL. Failed releases do not automatically downgrade the database. See the [environment runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/deploy/environments/README.md) for secrets, token renewal, rollback and free-tier limitations.
+
+
+### Dependency automation rollout (VIN-172)
+
+[PR #173](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/173)
+proposes owner-authorized policy approval and protected auto-merge for verified
+npm/uv patch/minor dependency-only changes. Repository auto-merge and Actions
+approval settings are enabled, but the workflow is **not yet merged or proven live**.
+Major, workflow/action, Docker and maintainer-modified updates retain normal review.
+Required CI is unchanged; Python requirements-export drift still blocks updates.
+No scheduled agent runs are added. Keep bot updates in the dependency PR list,
+not the portfolio board. The inspected board had no cards for PRs #165–#171.
+See [VIN-172](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/172)
+for live acceptance; do not infer operational automation from configured settings.
