@@ -47,7 +47,7 @@ Use the actual GitHub issue number as the project key: **VIN-158 means ISSUE #15
 
 PR titles use `[VIN-N] [type] Description`, for example `[VIN-158] [fix] Preserve anonymous visitor rate limits`. Types: `feat`, `fix`, `docs`, `test`, `ci`, `chore`, `refactor`, `perf`. Dependabot retains its upstream-title exception. Open with **Issue:** linking the issue key and title, followed by `Closes #N` or `Refs #N`, then a separate **Problem:** line. Omit the duplicate Issue section. Then use the [canonical template](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/.github/pull_request_template.md) for acceptance, evidence, review and limitations. Keep GitHub's actual `Closes #158` or `Refs #158` syntax for automation; the VIN alias alone does not close an issue.
 
-Branch names remain focused (`fix/limiter-identity`). Commit and squash subjects remain Conventional Commits, for example `fix(security): isolate customer write limits (VIN-158)`. Do not copy the VIN-first PR title verbatim as the squash subject. Owner assignment and labels remain in the sidebar. Preserve bot authorship and historical records. The owner approved the bracketed issue/type convention on 21 September; repository instructions and templates are being updated in [PR #175](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/175).
+Branch names remain focused (`fix/limiter-identity`). Commit and squash subjects remain Conventional Commits, for example `fix(security): isolate customer write limits (VIN-158)`. Do not copy the VIN-first PR title verbatim as the squash subject. Owner assignment and labels remain in the sidebar. Preserve bot authorship and historical records. The owner approved the bracketed issue/type convention on 21 September; repository instructions and templates were merged in [PR #175](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/175).
 
 Repository skills document naming, ownership, backend/frontend work and maintenance. Changes are reviewed before merge; an implementation agent's review is explicitly **self-review**, not independent approval. The owner's accepted external approval is a completed clean Codex review of the latest commit, with findings addressed and all discussions resolved. The [Codex review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md) turns bot evidence into an informational status. Missing or stale evidence stays pending; CI and ticket acceptance remain mandatory. Dependabot proposes updates; it does not receive an automatic merge bypass.
 
@@ -94,7 +94,7 @@ Required CI is unchanged; Python requirements-export drift still blocks updates.
 No scheduled agent runs are added. Keep bot updates in the dependency PR list,
 not the portfolio board. The inspected board had no cards for PRs #165–#171.
 See [VIN-172](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/172)
-for live acceptance; do not infer operational automation from configured settings.
+for live acceptance. The initial dependency queue PRs #165–#171 is merged and VIN-172 is complete. Operational proof covers the eligible PR #168; it does not make every future update automatically eligible.
 
 ### Issue priorities and milestones
 
