@@ -111,7 +111,8 @@ for the final commit before merge.
 ## Ticket references
 
 Use `VIN-<GitHub issue number>` for issue keys and `PR #<number>` for pull
-requests. Use `[VIN-N] [type] Description` for manual PR titles. Start the first
-description line with the linked primary VIN issue and the problem. See [Testing and delivery](Testing-and-delivery) for examples and
+requests. Use `[VIN-N] [type] Description` for manual PR titles. Open the
+description with **Issue:** linking the VIN key and title, Closes/Refs, then a
+separate **Problem:** line. See [Testing and delivery](Testing-and-delivery) for examples and
 [CONTRIBUTING](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/CONTRIBUTING.md)
 for the versioned convention. Keep owner-facing replies concise.
