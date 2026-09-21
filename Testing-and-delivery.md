@@ -88,10 +88,25 @@ Production runs are serialized. Missing, failed, running or stale CI prevents re
 [PR #173](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/173)
 merged as `6131daa` with owner-authorized policy approval and protected SHA-bound automatic merge for verified
 npm/uv patch/minor dependency-only changes. Repository auto-merge and Actions
-approval settings are enabled, and the workflow is merged. Its first live run is validating PR #168; a successful automated merge is not yet proven.
+approval settings are enabled, and the workflow is merged. PR #168 received github-actions policy approval and merged automatically as `08ea04c` after protected CI. This proves one live eligible update; it is not a claim that every dependency PR qualifies or that deployment was verified.
 Major, workflow/action, Docker and maintainer-modified updates retain normal review.
 Required CI is unchanged; Python requirements-export drift still blocks updates.
 No scheduled agent runs are added. Keep bot updates in the dependency PR list,
 not the portfolio board. The inspected board had no cards for PRs #165–#171.
 See [VIN-172](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/172)
 for live acceptance; do not infer operational automation from configured settings.
+
+### Issue priorities and milestones
+
+All repository issues carry a priority label and a milestone and belong to the
+[delivery project](https://github.com/users/youneshenniwrites/projects/1).
+High means core demo or active delivery work; medium means supporting delivery
+efficiency/evidence; low means post-demo follow-ups. Dependencies and blocked
+status still determine which item can start. Priority is separate from workflow
+status, and a milestone is a target outcome, not an invented delivery date.
+
+The [canonical portfolio plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
+owns sequencing. VIN-147 targets delivery efficiency after the current queue and
+VIN-158 closeout. Existing Customer accounts milestones are preserved; priorities
+added to closed tickets are retrospective classification. Cancelled VIN-42 remains
+closed as not planned and archived in the project, not marked delivered.
