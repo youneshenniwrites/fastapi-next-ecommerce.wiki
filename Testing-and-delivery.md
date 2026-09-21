@@ -52,8 +52,9 @@ New human branch names use `type/vin-N-short-description`, for example
 number and matches the `[VIN-N]` PR title. Keep progress on the board, not in
 branch names. The owner approved this on 21 September; CI enforcement and all
 repository guidance are in [PR #179](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/179)
-(pending merge). It validates naming inside the existing required backend job,
-including docs-only PRs. Verified Dependabot branches are exempt; existing
+(pending merge). It validates naming from trusted main-branch code in a separate workflow,
+including docs-only PRs. After merge, verify its head-bound status before adding
+it alongside existing required checks; enforcement remains pending until activation. Verified Dependabot branches are exempt; existing
 PR #177 retains its reviewed branch. The delivery board shows issue cards only,
 with PR links inside issues; no separate PR or Dependabot cards. Commit and squash subjects remain Conventional Commits, for example `fix(security): isolate customer write limits (VIN-158)`. Do not copy the VIN-first PR title verbatim as the squash subject. Owner assignment and labels remain in the sidebar. Preserve bot authorship and historical records. The owner approved the bracketed issue/type convention on 21 September; repository instructions and templates were merged in [PR #175](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/175).
 
