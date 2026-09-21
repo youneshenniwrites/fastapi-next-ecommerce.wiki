@@ -86,9 +86,9 @@ Production runs are serialized. Missing, failed, running or stale CI prevents re
 ### Dependency automation rollout (VIN-172)
 
 [PR #173](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/173)
-proposes owner-authorized policy approval and protected auto-merge for verified
+merged as `6131daa` with owner-authorized policy approval and protected SHA-bound automatic merge for verified
 npm/uv patch/minor dependency-only changes. Repository auto-merge and Actions
-approval settings are enabled, but the workflow is **not yet merged or proven live**.
+approval settings are enabled, and the workflow is merged. Its first live run is validating PR #168; a successful automated merge is not yet proven.
 Major, workflow/action, Docker and maintainer-modified updates retain normal review.
 Required CI is unchanged; Python requirements-export drift still blocks updates.
 No scheduled agent runs are added. Keep bot updates in the dependency PR list,
