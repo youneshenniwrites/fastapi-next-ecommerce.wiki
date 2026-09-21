@@ -47,7 +47,15 @@ Use the actual GitHub issue number as the project key: **VIN-158 means ISSUE #15
 
 PR titles use `[VIN-N] [type] Description`, for example `[VIN-158] [fix] Preserve anonymous visitor rate limits`. Types: `feat`, `fix`, `docs`, `test`, `ci`, `chore`, `refactor`, `perf`. Dependabot retains its upstream-title exception. Open with **Issue:** linking the issue key and title, followed by `Closes #N` or `Refs #N`, then a separate **Problem:** line. Omit the duplicate Issue section. Then use the [canonical template](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/.github/pull_request_template.md) for acceptance, evidence, review and limitations. Keep GitHub's actual `Closes #158` or `Refs #158` syntax for automation; the VIN alias alone does not close an issue.
 
-Branch names remain focused (`fix/limiter-identity`). Commit and squash subjects remain Conventional Commits, for example `fix(security): isolate customer write limits (VIN-158)`. Do not copy the VIN-first PR title verbatim as the squash subject. Owner assignment and labels remain in the sidebar. Preserve bot authorship and historical records. The owner approved the bracketed issue/type convention on 21 September; repository instructions and templates were merged in [PR #175](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/175).
+New human branch names use `type/vin-N-short-description`, for example
+`feat/vin-118-order-drafts` or `fix/vin-89-cart-recovery`. N is the actual issue
+number and matches the `[VIN-N]` PR title. Keep progress on the board, not in
+branch names. The owner approved this on 21 September; CI enforcement and all
+repository guidance are in [PR #179](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/179)
+(pending merge). It validates naming inside the existing required backend job,
+including docs-only PRs. Verified Dependabot branches are exempt; existing
+PR #177 retains its reviewed branch. The delivery board shows issue cards only,
+with PR links inside issues; no separate PR or Dependabot cards. Commit and squash subjects remain Conventional Commits, for example `fix(security): isolate customer write limits (VIN-158)`. Do not copy the VIN-first PR title verbatim as the squash subject. Owner assignment and labels remain in the sidebar. Preserve bot authorship and historical records. The owner approved the bracketed issue/type convention on 21 September; repository instructions and templates were merged in [PR #175](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/175).
 
 Repository skills document naming, ownership, backend/frontend work and maintenance. Changes are reviewed before merge; an implementation agent's review is explicitly **self-review**, not independent approval. The owner's accepted external approval is a completed clean Codex review of the latest commit, with findings addressed and all discussions resolved. The [Codex review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md) turns bot evidence into an informational status. Missing or stale evidence stays pending; CI and ticket acceptance remain mandatory. Dependabot proposes updates; it does not receive an automatic merge bypass.
 
