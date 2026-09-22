@@ -100,7 +100,7 @@ The API is delivered in [PR #79](https://github.com/youneshenniwrites/fastapi-ne
 
 ## Observability
 
-Errors, traces, logs, and metrics flow to Sentry on the free Developer plan once DSNs are configured; without them both runtimes stay silent. Sampling, quota guardrails, and privacy scrubbing (auth headers, credential headers, sensitive body/query keys, user PII) are documented in the [versioned runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md). The browser key is public by design; all other DSNs are server-only environment variables.
+Errors, traces, logs, and metrics are intended for Sentry after VIN-121 privacy tests, configuration and live verification pass; without them both runtimes stay silent. Sampling, quota guardrails, and privacy scrubbing (auth headers, credential headers, sensitive body/query keys, user PII) are documented in the [versioned runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md). The browser key is public by design; all other DSNs are server-only environment variables.
 
 
 ## Rate-limit identity
@@ -116,3 +116,7 @@ remains open for anonymous login/registration trust, test-threshold separation
 and hosted evidence. Merge is not proof of deployment. See the
 [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
 for progress, not a separate Wiki checklist.
+
+## Order placement and payment boundary
+
+VIN-118 stores owned draft orders with immutable GBP snapshots. VIN-119 (merged PR #181) revalidates cart, prices and stock, then atomically claims inventory, places the order and removes purchased cart lines. Customer-scoped idempotency supports retries after response loss. Placement is not payment. VIN-120 will expose checkout and order history; VIN-30 will add hosted sandbox Checkout, verified webhooks, expiry/cancellation and exactly-once inventory release. Those payment lifecycle features are not implemented yet. See [ADR 0002](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/decisions/0002-order-transactions.md).

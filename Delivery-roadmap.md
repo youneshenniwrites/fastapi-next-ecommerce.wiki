@@ -15,8 +15,11 @@
 - Signed-in cart storefront: add/update/remove controls, persistence and account isolation with desktop/mobile verification and [customer walkthrough](Cart-storefront) (#72 / PR #80).
 - Public-demo abuse throttling: fixed-window 429s on auth/write endpoints with documented limits and headers (#109, eviction follow-up #115).
 - Development auto-delivery from verified main revisions, mirroring the production gate (#108, hostname fix #113).
-- Application observability: Sentry error/tracing SDKs in the API and storefront with scrubbing and quota guardrails (#121, backend #122, frontend #123); live development evidence lands once the owner provides DSNs.
+- Application observability: Sentry error/tracing SDKs in the API and storefront with scrubbing and quota guardrails (#121, backend #122, frontend #123); activation requires completed privacy tests, configuration and live verification under VIN-121.
 - Typed SQLAlchemy 2.0 models across the API with identical schema (no migration change), plus the framework audit (#132/#133); its refresh-import and infrastructure-provider classifications were corrected during the September 19 audit.
+
+- Owned order drafts and immutable GBP snapshots (VIN-118 / PR #177), followed by atomic placement with stock protection and customer-scoped idempotency (VIN-119 / PR #181).
+- Account fixture and cart actionability regression corrections (VIN-89 / PR #187); broader recovery and hosted acceptance remain open.
 
 ### Retrospective record
 
@@ -33,6 +36,9 @@ for individual changes. This is a retrospective baseline, not a claim that the
 remaining shopping journey is complete.
 
 ## Current delivery plan
+
+Next feature: VIN-120 checkout submission, confirmation and history; then VIN-30 hosted sandbox payments. Inventory expiry and exactly-once release are future VIN-30 work, not delivered behavior. The Codex status-indicator follow-up remains deferred under VIN-38.
+
 
 The [single portfolio completion plan and checklist](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
 owns the sequence, progress and blockers. [VIN-155 / ISSUE #155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)

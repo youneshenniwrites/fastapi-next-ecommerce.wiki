@@ -2,7 +2,7 @@
 
 VINDOR is a fictional desk-accessories shop built as a senior software engineering portfolio. It demonstrates clear service responsibilities, precise money handling, an explicit API contract, reproducible setup, and automated verification.
 
-**Status as of 16 September 2026:** the catalog storefront, registration/login screens, private account page, signed-in [cart storefront](Cart-storefront) and user/product/cart API work. Development and production are live on Vercel with separate Neon PostgreSQL databases, with automatic delivery from verified main revisions for both environments. Abusive auth/write request rates are throttled with 429 responses. Sentry error/tracing SDKs ship in the API and storefront; live telemetry starts once the owner provides DSNs. Checkout and payments remain planned. Production now deploys automatically after successful main CI (#49–50).
+**Status as of 22 September 2026:** catalog, accounts, cart, owned GBP order drafts and atomic order placement are implemented. PR #181 delivered placement; PR #187 delivered browser-fixture/recovery-test corrections. Placement claims inventory but does not collect payment. VIN-120 is the checkout/confirmation/history feature; VIN-30 will add hosted sandbox payments, expiry and exactly-once inventory release. Sentry activation remains gated by privacy tests and configuration, not DSNs alone. Existing Vercel/Neon deployments do not establish hosted acceptance of every merged feature. See the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) for acceptance gates.
 
 [Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
 
