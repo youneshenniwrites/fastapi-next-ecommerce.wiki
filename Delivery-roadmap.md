@@ -55,3 +55,7 @@ are distinguished from operational verification and completed parent acceptance.
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.
 
 Background context: [portfolio objective](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio.md) and [implementation roadmap](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/roadmap.md).
+
+## Ticket execution
+
+PR #191 delivered the [deliver-ticket workflow](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/.agents/skills/deliver-ticket/SKILL.md). Fresh repository tasks read the [saved execution mode](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery-mode.md) through AGENTS.md. Mode changes require an explicit owner request; the workflow does not install scheduled wakeups.
