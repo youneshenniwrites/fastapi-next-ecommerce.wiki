@@ -59,3 +59,5 @@ Background context: [portfolio objective](https://github.com/youneshenniwrites/f
 ## Ticket execution
 
 PR #191 delivered the [deliver-ticket workflow](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/.agents/skills/deliver-ticket/SKILL.md). Fresh repository tasks read the [saved execution mode](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery-mode.md) through AGENTS.md. Mode changes require an explicit owner request; the workflow does not install scheduled wakeups.
+
+PR #192 also delivered [connector-facing review guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/AGENTS.md#review-guidelines): inspect related entry points and consolidate root causes. This guides review behavior without guaranteeing exhaustive or single-round approval.
