@@ -37,7 +37,7 @@ remaining shopping journey is complete.
 
 ## Current delivery plan
 
-VIN-120 checkout, confirmation and history merged in [PR #188](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/188), with passing CI and completed Codex/CodeRabbit reviews. Next: VIN-30 hosted sandbox payments. Inventory expiry and exactly-once release are future VIN-30 work, not delivered behavior. The Codex status-indicator follow-up remains deferred under VIN-38.
+VIN-120 checkout, confirmation and history merged in [PR #188](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/188), with passing CI and completed Codex/CodeRabbit reviews. VIN-30 hosted sandbox payments, inventory expiry and exactly-once release are implemented in [PR #194](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/194), under review. Hosted acceptance remains pending. The Codex status-indicator follow-up remains deferred under VIN-38.
 
 
 The [single portfolio completion plan and checklist](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
