@@ -37,7 +37,7 @@ remaining shopping journey is complete.
 
 ## Current delivery plan
 
-VIN-120 checkout, confirmation and history merged in [PR #188](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/188), with passing CI and completed Codex/CodeRabbit reviews. VIN-30 hosted sandbox payments, inventory expiry and exactly-once release are implemented in [PR #194](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/194), under review. Hosted acceptance remains pending. The Codex status-indicator follow-up remains deferred under VIN-38.
+VIN-120 checkout, confirmation and history merged in [PR #188](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/188), with passing CI and completed Codex/CodeRabbit reviews. VIN-30 hosted sandbox payments, inventory expiry and exactly-once release are implemented in [PR #194](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/194), merged as `0e89efd`. Hosted acceptance remains pending. The Codex status-indicator follow-up remains deferred under VIN-38.
 
 
 The [single portfolio completion plan and checklist](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
@@ -61,3 +61,5 @@ Background context: [portfolio objective](https://github.com/youneshenniwrites/f
 PR #191 delivered the [deliver-ticket workflow](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/.agents/skills/deliver-ticket/SKILL.md). Fresh repository tasks read the [saved execution mode](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery-mode.md) through AGENTS.md. Mode changes require an explicit owner request; the workflow does not install scheduled wakeups.
 
 PR #192 also delivered [connector-facing review guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/AGENTS.md#review-guidelines): inspect related entry points and consolidate root causes. This guides review behavior without guaranteeing exhaustive or single-round approval.
+
+Payment implementation and automated correctness evidence are delivered: **15/29 verified outcomes (52%)** in the canonical checklist. Development activation and actual hosted Stripe success/cancellation/expiry verification remain on VIN-30. Canonical status update: [PR #195](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/195).

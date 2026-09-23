@@ -19,9 +19,9 @@ These are explanations of the current design and its tradeoffs, not claims that 
 2. **Architecture:** follow a catalog request from browser to Next.js, FastAPI and PostgreSQL using the architecture diagram.
 3. **Correctness:** demonstrate exact GBP prices, input validation and the difference between customer and admin authorization.
 4. **Evidence:** open Swagger, call the catalog, then show named CI stages and a browser-test report.
-5. **Next challenge:** explain the implemented checkout transactions, concurrent last-item tests and idempotency; distinguish sandbox payment work under review from hosted proof.
+5. **Next challenge:** explain the implemented checkout transactions, concurrent last-item tests and idempotency; distinguish merged sandbox payment implementation from hosted proof.
 
-Be candid: customer sessions and non-payment checkout are merged; sandbox payments are under review in PR #194 and hosted payment acceptance is pending. CI passing and self-review are useful evidence, but neither is independent security certification or proof of enterprise readiness.
+Be candid: customer sessions and non-payment checkout are merged; sandbox payment implementation merged in PR #194 and hosted payment acceptance is pending. CI passing and self-review are useful evidence, but neither is independent security certification or proof of enterprise readiness.
 
 ## Questions to prepare for
 
