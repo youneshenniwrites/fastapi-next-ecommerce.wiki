@@ -4,6 +4,8 @@ VINDOR is a fictional desk-accessories shop built as a senior software engineeri
 
 **Status as of 23 September 2026:** catalog, accounts, cart, owned GBP order drafts and atomic order placement are implemented. PR #181 delivered placement; PR #187 delivered browser-fixture/recovery-test corrections. Placement claims inventory but does not collect payment. PR #188 delivered VIN-120 checkout, confirmation and history; VIN-30 implements hosted sandbox payments, expiry and exactly-once inventory release in [PR #194](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/194), merged as `0e89efd`. Hosted development acceptance passed on `8685cc1`: paid checkout/history, cancellation, expiry and duplicate expiry delivery with no second stock release. Sentry activation remains gated by privacy tests and configuration, not DSNs alone. Existing Vercel/Neon deployments do not establish hosted acceptance of every merged feature. See the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) for acceptance gates.
 
+**Demo guide update (in review):** [VIN-198 / PR #199](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/199) adds the hosted shopping walkthrough and five-minute script to the [existing demo guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/demo.md). The new sections are not on main until that PR merges.
+
 [Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
 
 [Open the production storefront](https://vindor-ecommerce.vercel.app) · [Production Swagger docs](https://vindor-api-production.vercel.app/docs)
