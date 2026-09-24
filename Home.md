@@ -38,3 +38,5 @@ The repository's [versioned documentation](https://github.com/youneshenniwrites/
 
 The storefront was renamed from FORME to VINDOR in PR #59. New VINDOR domains are available; the original FORME URLs
 remain available for compatibility. [Photography sources and licences](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/PHOTO_CREDITS.md) document the locally served WebP assets.
+
+The storefront footer now explicitly states sandbox-only payments, no real charges and no shipping ([PR #197](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/197), merged). This is a copy clarification; hosted deployment of that revision is not asserted here.
