@@ -119,3 +119,5 @@ owns sequencing. VIN-147 targets delivery efficiency after the current queue and
 VIN-158 closeout. Existing Customer accounts milestones are preserved; priorities
 added to closed tickets are retrospective classification. Cancelled VIN-42 remains
 closed as not planned and archived in the project, not marked delivered.
+
+The [checkpoint guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery.md#evidence-backed-checkpoints), delivered in PR #201 (VIN-200), defines verification before implementation and stopping at the authorized finish line. Its handoff checker validates evidence fields only; it does not establish review approval, verify external results or install scheduled work.
