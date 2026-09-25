@@ -67,3 +67,9 @@ Payment implementation and automated correctness evidence are delivered: **16/29
 ## Privacy prerequisite — 25 September 2026
 
 [PR #203](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/203) merged backend/frontend telemetry filtering, serialized SDK privacy tests, route-template metric labels and conditional source-map upload. Application CI passed on the PR head. VIN-121 remains open: browser session-envelope assessment, development configuration and hosted error/trace/log/metric, alert and quota evidence are still required. This merge does not activate Sentry or increase the canonical completion count. See the [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) and [VIN-121 handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121).
+
+## Planned telemetry refinement
+
+The owner approved documentation refinement only on 25 September. [VIN-121](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121) now specifies safe checkout/webhook/inventory logs, request rate/technical errors/p95 duration, payment processing health and frontend/API/dependency trace evidence. Expected declines are separate from technical failures; sampled counts are not total traffic. New signals still require privacy allowlist and serialized-envelope verification before hosted activation.
+
+Optional browser LCP/INP/CLS measurement is [VIN-204](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/204), low-priority Backlog after VIN-121, not an additional portfolio completion gate. No extra vendor, Collector or paid infrastructure is included. Canonical plan refinement is proposed in [PR #205](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/205); the issue contains the detailed acceptance and proving vehicles. No implementation or telemetry configuration changed tonight.
