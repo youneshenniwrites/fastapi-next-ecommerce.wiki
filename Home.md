@@ -40,3 +40,7 @@ The storefront was renamed from FORME to VINDOR in PR #59. New VINDOR domains ar
 remain available for compatibility. [Photography sources and licences](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/PHOTO_CREDITS.md) document the locally served WebP assets.
 
 The storefront footer now explicitly states sandbox-only payments, no real charges and no shipping ([PR #197](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/197), merged). This is a copy clarification; hosted deployment of that revision is not asserted here.
+
+## Privacy prerequisite — 25 September 2026
+
+[PR #203](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/203) merged backend/frontend telemetry filtering, serialized SDK privacy tests, route-template metric labels and conditional source-map upload. Application CI passed on the PR head. VIN-121 remains open: browser session-envelope assessment, development configuration and hosted error/trace/log/metric, alert and quota evidence are still required. This merge does not activate Sentry or increase the canonical completion count. See the [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) and [VIN-121 handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121).
