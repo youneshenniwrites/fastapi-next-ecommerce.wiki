@@ -94,16 +94,22 @@ Production runs are serialized. Missing, failed, running or stale CI prevents re
 
 ### Dependency automation rollout (VIN-172)
 
-[PR #173](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/173)
-merged as `6131daa` with owner-authorized policy approval and protected SHA-bound automatic merge for verified
-npm/uv patch/minor dependency-only changes. Repository auto-merge and Actions
-approval settings are enabled, and the workflow is merged. PR #168 received github-actions policy approval and merged automatically as `08ea04c` after protected CI. This proves one live eligible update; it is not a claim that every dependency PR qualifies or that deployment was verified.
-Major, workflow/action, Docker and maintainer-modified updates retain normal review.
-Required CI is unchanged; Python requirements-export drift still blocks updates.
-No scheduled agent runs are added. Keep bot updates in the dependency PR list,
-not the portfolio board. The inspected board had no cards for PRs #165–#171.
-See [VIN-172](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/172)
-for live acceptance. The initial dependency queue PRs #165–#171 is merged and VIN-172 is complete. Operational proof covers the eligible PR #168; it does not make every future update automatically eligible.
+The September 21 policy shipped in PR #173 and was proved by the protected
+merge of PR #168. That policy allowed eligible patch/minor updates without a
+per-PR Codex review. The initial queue PRs #165–#171 was completed.
+
+**Replacement in review, 28 September:** [PR #214](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/214)
+replaces that exception with current-head Codex review, applicable CI and serial
+protected merges. It adds event-driven continuation and safe offline Python export
+repair. Genuine failures remain open. The repository credential is configured and
+expires 28 October 2026; it needs renewal before expiry. No scheduled chat wakeup
+or paid API is configured.
+
+[VIN-172](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/172)
+is reopened and In review. Live proof of the replacement workflow is still pending;
+local tests and the earlier PR #168 do not prove it. Keep bot PRs out of the board.
+The [versioned policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/dependabot.md)
+is authoritative after the reviewed change merges.
 
 ### Issue priorities and milestones
 
