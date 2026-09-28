@@ -98,7 +98,7 @@ The September 21 policy shipped in PR #173 and was proved by the protected
 merge of PR #168. That policy allowed eligible patch/minor updates without a
 per-PR Codex review. The initial queue PRs #165–#171 was completed.
 
-**Replacement in review, 28 September:** [PR #214](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/214)
+**Replacement merged, 28 September:** [PR #214](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/214)
 replaces that exception with current-head Codex review, applicable CI and serial
 protected merges. It adds event-driven continuation and safe offline Python export
 repair. Genuine failures remain open. The repository credential is configured and
@@ -106,10 +106,10 @@ expires 28 October 2026; it needs renewal before expiry. No scheduled chat wakeu
 or paid API is configured.
 
 [VIN-172](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/172)
-is reopened and In review. Live proof of the replacement workflow is still pending;
+is reopened for live verification. Live proof of the replacement workflow is still pending;
 local tests and the earlier PR #168 do not prove it. Keep bot PRs out of the board.
 The [versioned policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/dependabot.md)
-is authoritative after the reviewed change merges.
+is authoritative. Workflow-file merge permission remains a tracked configuration check on VIN-172; no extra token permission has been granted.
 
 ### Issue priorities and milestones
 
