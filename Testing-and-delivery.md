@@ -98,12 +98,22 @@ The September 21 policy shipped in PR #173 and was proved by the protected
 merge of PR #168. That policy allowed eligible patch/minor updates without a
 per-PR Codex review. The initial queue PRs #165–#171 was completed.
 
-**Replacement merged, 28 September:** [PR #214](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/214)
-replaces that exception with current-head Codex review, applicable CI and serial
-protected merges. It adds event-driven continuation and safe offline Python export
-repair. Genuine failures remain open. The repository credential is configured and
-expires 28 October 2026; it needs renewal before expiry. No scheduled chat wakeup
-or paid API is configured.
+**Current policy:** [PR #214](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/214)
+introduced event-driven continuation, offline Python export repair and serial
+protected merges. [PR #217](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/217)
+then switched verified Dependabot PRs to CodeRabbit as their sole external reviewer.
+Automation requires a formal `APPROVED` review for the current revision, no unresolved
+findings and passing applicable CI before approval and protected merge. Human-authored
+PRs retain the existing Codex review policy.
+
+[PR #218](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/218)
+adds bounded retries after trusted CodeRabbit rate-limit responses: at most two
+retries per revision, respecting the reported reset and a safety margin. This
+merged on 29 September. Exhausted retries and genuine failures remain blocked;
+they never count as approval.
+
+The repository credential expires 28 October 2026 and needs renewal before expiry.
+No scheduled chat wakeup or paid API is configured.
 
 [VIN-172](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/172)
 is reopened for live verification. Live proof of the replacement workflow is still pending;
