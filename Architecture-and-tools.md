@@ -1,5 +1,12 @@
 # Architecture and tools
 
+## Monitoring closeout — 30 September 2026
+
+[PR #219](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/219) merged as `79d7923`, after clean Codex review of `c454746` and passing application CI. Browser-session privacy protection, bounded commerce signals and development release attribution are delivered. The privacy prerequisite is complete: **17/29 verified portfolio outcomes (59%)**. This counts acceptance outcomes, not effort.
+
+VIN-121 remains **In progress** for development configuration and hosted proof: sanitized client/server/API errors, distributed trace, logs/metrics, release/environment tags, a triggered email alert and free-tier controls. Both Sentry projects exist; their existence does not prove telemetry delivery. Next: finish this verification, then VIN-158 visitor isolation, VIN-89 cart recovery, VIN-126 headers and VIN-45 safe previews plus remaining demo evidence. No production activation or paid plan.
+
+
 ## Components and responsibilities
 
 | Component | Tools | Responsibility |
@@ -123,4 +130,4 @@ VIN-118 stores owned draft orders with immutable GBP snapshots. VIN-119 (merged 
 
 ## Privacy prerequisite — 25 September 2026
 
-[PR #203](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/203) merged backend/frontend telemetry filtering, serialized SDK privacy tests, route-template metric labels and conditional source-map upload. Application CI passed on the PR head. VIN-121 remains open: browser session-envelope assessment, development configuration and hosted error/trace/log/metric, alert and quota evidence are still required. This merge does not activate Sentry or increase the canonical completion count. See the [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) and [VIN-121 handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121).
+[PR #203](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/203) merged backend/frontend telemetry filtering, serialized SDK privacy tests, route-template metric labels and conditional source-map upload. Application CI passed on the PR head. At that merge, browser session-envelope assessment, development configuration and hosted evidence remained; the 30 September closeout above is the current status. This merge does not activate Sentry or increase the canonical completion count. See the [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) and [VIN-121 handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121).
