@@ -4,7 +4,7 @@
 
 [PR #219](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/219) merged as `79d7923`, after clean Codex review of `c454746` and passing application CI. Browser-session privacy protection, bounded commerce signals and development release attribution are delivered. The privacy prerequisite is complete: **17/29 verified portfolio outcomes (59%)**. This counts acceptance outcomes, not effort.
 
-VIN-121 remains **In progress** for development configuration and hosted proof: sanitized client/server/API errors, distributed trace, logs/metrics, release/environment tags, a triggered email alert and free-tier controls. Both Sentry projects exist; their existence does not prove telemetry delivery. Next: finish this verification, then VIN-158 visitor isolation, VIN-89 cart recovery, VIN-126 headers and VIN-45 safe previews plus remaining demo evidence. No production activation or paid plan.
+VIN-121 remains **In progress** with one acceptance gap: verify a joined storefront → API → database trace. On 30 September, PR #222 merged and deployed; sanitized browser/server/API errors, development/release tags, logs, commerce metrics and email delivery were verified. A sandbox order became paid through its webhook. Frontend and API/database traces arrive separately; their end-to-end linkage is not yet proved. Diagnostic routes are disabled again and the temporary administrator is inactive. Portfolio progress stays **17/29 (59%)** until acceptance is complete. Finish VIN-121 before trace readability work; no production activation or paid plan. See the [hosted evidence and remaining check](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121#issuecomment-5909526011).
 
 
 ## Completed foundation
