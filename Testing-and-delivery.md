@@ -137,3 +137,11 @@ added to closed tickets are retrospective classification. Cancelled VIN-42 remai
 closed as not planned and archived in the project, not marked delivered.
 
 The [checkpoint guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery.md#evidence-backed-checkpoints), delivered in PR #201 (VIN-200), defines verification before implementation and stopping at the authorized finish line. Its handoff checker validates evidence fields only; it does not establish review approval, verify external results or install scheduled work.
+
+## Readable telemetry verification
+
+**1 October trace update:** VIN-223 verified one historical joined trace; its frontend release and filtered-description limitations are superseded for new traces by [VIN-230 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/230#issuecomment-5934081107). [PR #231](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/231) merged, main CI passed and development delivery succeeded. A new connected storefront → API → database trace shows readable fixed labels and the same release in both projects; the deployed browser bundle also carries the revision. Privacy and sampling remain unchanged, and old traces stay unchanged. VIN-158 hosted visitor isolation is next under the canonical plan; [VIN-232](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/232) records safe HTTP method/status enrichment in Backlog. VIN-121 remains Done; portfolio progress remains **18/29 (62%)** under the revised baseline. The [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) owns remaining priorities.
+
+## Verified PR acceptance
+
+PR acceptance checklists list only outcomes actually verified in that PR. Pending CI/review is disclosed separately, and genuine post-merge verification stays open on the source issue until proven. Never tick unverified work, keep checked placeholders, or hide unfinished scope to imply completion. The versioned PR skill/template clarification is awaiting its closeout PR; the installed local skill is updated.
