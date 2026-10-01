@@ -41,6 +41,12 @@ Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on log
 
 Prices use Decimal / NUMERIC(12,2) and serialize as exact two-place strings in GBP. Frontend money logic uses integer pennies. Database constraints and API validation protect catalog values; order totals are calculated by the backend from immutable price snapshots.
 
+## Baseline response hardening
+
+The API and storefront implement explicit MIME-sniffing and referrer policies (`nosniff` and `strict-origin-when-cross-origin`). Existing MIME types, private sessions and immutable asset caching remain intact. Unexpected API errors preserve the default response and still reach server error monitoring.
+
+Read the [response-header contract and intentional framework/provider exceptions](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#baseline-response-headers). [VIN-248](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/248) records hosted verification; full CSP, framing and transport hardening remains [VIN-126](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/126). This baseline slice does not complete that broader outcome.
+
 ## Contract flow
 
 ```mermaid
