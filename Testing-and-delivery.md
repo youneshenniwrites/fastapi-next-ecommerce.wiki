@@ -144,4 +144,4 @@ The [checkpoint guidance](https://github.com/youneshenniwrites/fastapi-next-ecom
 
 ## Verified PR acceptance
 
-PR acceptance checklists list only outcomes actually verified in that PR. Pending CI/review is disclosed separately, and genuine post-merge verification stays open on the source issue until proven. Never tick unverified work, keep checked placeholders, or hide unfinished scope to imply completion. The versioned PR skill/template clarification is awaiting its closeout PR; the installed local skill is updated.
+PR acceptance checklists list only outcomes actually verified in that PR. Pending CI/review is disclosed separately, and genuine post-merge verification stays open on the source issue until proven. Never tick unverified work, keep checked placeholders, or hide unfinished scope to imply completion. The versioned creation/ownership skills, PR template and delivery guidance are aligned in [PR #233](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/233); installed local guidance is also updated.
