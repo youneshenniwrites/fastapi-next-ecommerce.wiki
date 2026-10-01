@@ -153,3 +153,20 @@ PR acceptance checklists list only outcomes actually verified in that PR. Pendin
 ### Deferred owner feedback: trace presentation
 
 Keep future trace naming work small and separate from VIN-232 and the remaining portfolio delivery priorities. Consider clearer directional labels, less redundant table columns and explicit code-owned mappings for useful framework operations after inspecting actual SDK envelopes. Generic fallback labels are deliberate privacy protection. Do not expose arbitrary operation strings merely because they match a regex; do not drop all sub-millisecond spans without evidence that their loss is acceptable. The monitoring runbook already explains bounded labels. No naming implementation or sampling change is authorized by recording this feedback.
+
+### Claude project-wide feedback — checked 1 October 2026
+
+The feedback was reviewed against current code without treating the third-party recommendations as implementation instructions. Preserve the portfolio priority VIN-158 → VIN-89 → VIN-126.
+
+| Feedback | Disposition |
+| --- | --- |
+| Process-memory limiter | Real per-instance limitation; “does not work” overstates it. VIN-158 owns hosted identity/configuration proof. Shared counters require a separate demonstrated requirement; no automatic Redis/Postgres replacement. |
+| Reservation recovery | No periodic sweep exists, but expiry webhooks and customer reconciliation already do. Candidate for a small future ticket: provider-authoritative automated recovery with escalation. It must not release uncertain stock solely because a deadline elapsed. |
+| JWT revocation and register enumeration | Real documented/observable tradeoffs. Candidate for scoped security decisions; token versioning needs migration and session semantics, not just a column. |
+| Password recovery and refunds | Reuse VIN-127 and VIN-128; do not duplicate or bundle unrelated account deletion/email verification. |
+| Placeholder/CORS/health cleanup | Deferred maintenance. Confirm consumers and measured noise before changing behavior; localhost CORS is not wildcard-origin credential exposure. |
+| CI/process overhead | Reuse VIN-147 and VIN-84; measure duplication and duration without weakening gates. |
+| Missing cancellation, search, images and PostgreSQL concurrency coverage | Overstated: managed unpaid cancellation, storefront search/filter/sort, licensed images and PostgreSQL concurrency CI already exist. No duplicate ticket. |
+| Fulfilment, categories, variants and admin product UI | Product expansion outside the current demo finish line. |
+
+This register stores the feedback and its disposition. Candidate items are not active work, completed acceptance, or newly created issues. Refine only the selected next item into an independently testable ticket before implementation.
