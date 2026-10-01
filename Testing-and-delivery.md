@@ -144,6 +144,8 @@ The [checkpoint guidance](https://github.com/youneshenniwrites/fastapi-next-ecom
 
 ## Verified PR acceptance
 
+VIN-158 now has a merged verification mechanism in [PR #244](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/244), not completed hosted acceptance. Its [same-instance runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/deploy/environments/README.md#vin-158-same-instance-verification) uses bounded real workstation/runner ingress, an opaque witness from the actual limiter, atomic server ordering and the actual budget to exclude cross-window false positives. Diagnostics are default-off and development-only. Closeout requires disabling both flags, Ready redeploys and absent diagnostic headers on both direct API and storefront failed-login responses. Keep the reusable hook/tests disabled for future regressions; retain the issue as the evidence/handoff source.
+
 PR acceptance checklists list only outcomes actually verified in that PR. Pending CI/review is disclosed separately, and genuine post-merge verification stays open on the source issue until proven. Never tick unverified work, keep checked placeholders, or hide unfinished scope to imply completion. The versioned creation/ownership skills, PR template and delivery guidance are aligned in [PR #233](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/233); installed local guidance is also updated.
 
 ## VIN-232 hosted HTTP metadata — 1 October 2026
