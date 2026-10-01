@@ -6,9 +6,8 @@ Actions apply changes through FastAPI; shared shadcn controls provide pending,
 validation and recovery feedback. Delivered in
 [#80](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/80)
 ([#72](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/72)),
-on top of the persistent cart API (#71 / PR #79). Checkout and payments remain
-separate work; use the [delivery board](https://github.com/users/youneshenniwrites/projects/1)
-for their current status.
+on top of the persistent cart API (#71 / PR #79). Checkout and sandbox payments are delivered as subsequent stages; see the
+[shopping walkthrough](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/demo.md) and canonical plan for their hosted acceptance.
 
 ## Walk through the demo
 
@@ -38,7 +37,9 @@ props. Server Actions re-verify ownership, so a stale page cannot write into a
 different signed-in account. Quantities use absolute-quantity PUT semantics:
 independent clients racing a read-then-write land last-write-wins; there is no
 atomic increment API and adding objects does not reserve stock. Availability is
-checked again at checkout, which is not built yet.
+revalidated at atomic order placement. Placement claims inventory; the subsequent
+sandbox payment lifecycle releases unpaid cancelled/expired stock exactly once.
+See [order decisions](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/decisions/0002-order-transactions.md).
 
 A timed-out mutation has an uncertain outcome: the UI offers recovery and
 refreshes rather than repeating the write. Background refreshes conceal private

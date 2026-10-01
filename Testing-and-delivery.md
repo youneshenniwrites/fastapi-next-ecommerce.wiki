@@ -28,9 +28,9 @@ flowchart TD
     B --> R[Review exact passing commit]
     E --> R
     A --> R
-    P --> C[External Codex review]
+    P --> C[Policy-selected external review]
     C --> G{Latest commit clean and all threads resolved?}
-    G -->|No| X[Fix findings and request review again]
+    G -->|No| X[Batch fixes, verify, review changed head]
     X --> C
     G -->|Yes| R
     R --> T[Verify issue acceptance criteria]
@@ -52,13 +52,13 @@ New human branch names use `type/vin-N-short-description`, for example
 number and matches the `[VIN-N]` PR title. Keep progress on the board, not in
 branch names. The owner approved this on 21 September; CI enforcement and all
 repository guidance are in [PR #179](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/179)
-(pending merge). It validates naming from trusted main-branch code in a separate workflow,
-including docs-only PRs. After merge, verify its head-bound status before adding
-it alongside existing required checks; enforcement remains pending until activation. Verified Dependabot branches are exempt; existing
-PR #177 retains its reviewed branch. The delivery board shows issue cards only,
+(merged). It validates naming from trusted main-branch code in a separate workflow,
+including docs-only PRs. Workflow execution is not proof that a check is required
+by branch protection; verify the live rules before claiming enforcement.
+Verified Dependabot branches and documented legacy branches are exempt. The delivery board shows issue cards only,
 with PR links inside issues; no separate PR or Dependabot cards. Commit and squash subjects remain Conventional Commits, for example `fix(security): isolate customer write limits (VIN-158)`. Do not copy the VIN-first PR title verbatim as the squash subject. Owner assignment and labels remain in the sidebar. Preserve bot authorship and historical records. The owner approved the bracketed issue/type convention on 21 September; repository instructions and templates were merged in [PR #175](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/175).
 
-Repository skills document naming, ownership, backend/frontend work and maintenance. Changes are reviewed before merge; an implementation agent's review is explicitly **self-review**, not independent approval. The owner's accepted external approval is a completed clean Codex review of the latest commit, with findings addressed and all discussions resolved. The [Codex review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md) turns bot evidence into an informational status. Missing or stale evidence stays pending; CI and ticket acceptance remain mandatory. Dependabot proposes updates; it does not receive an automatic merge bypass.
+Repository skills document naming, ownership, backend/frontend work and maintenance. Changes are reviewed before merge; an implementation agent's review is explicitly **self-review**, not independent approval. The [review policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md) selects Codex for non-exempt human PRs and CodeRabbit for qualifying routine documentation or verified Dependabot PRs. Require the applicable current-head review evidence and resolve findings. The [Codex review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md) turns bot evidence into an informational status. Missing or stale evidence stays pending; CI and ticket acceptance remain mandatory. Dependabot proposes updates; it does not receive an automatic merge bypass.
 
 ## Build is not deployment
 
@@ -103,8 +103,7 @@ introduced event-driven continuation, offline Python export repair and serial
 protected merges. [PR #217](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/217)
 then switched verified Dependabot PRs to CodeRabbit as their sole external reviewer.
 Automation requires a formal `APPROVED` review for the current revision, no unresolved
-findings and passing applicable CI before approval and protected merge. Human-authored
-PRs retain the existing Codex review policy.
+findings and passing applicable CI before approval and protected merge. Human-authored PRs follow the review policy, including its narrow routine-documentation exception.
 
 [PR #218](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/218)
 adds bounded retries after trusted CodeRabbit rate-limit responses: at most two
@@ -131,8 +130,8 @@ status still determine which item can start. Priority is separate from workflow
 status, and a milestone is a target outcome, not an invented delivery date.
 
 The [canonical portfolio plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
-owns sequencing. VIN-147 targets delivery efficiency after the current queue and
-VIN-158 closeout. Existing Customer accounts milestones are preserved; priorities
+owns sequencing. VIN-147 follows portfolio delivery unless a concrete blocker
+requires a bounded repair. Existing Customer accounts milestones are preserved; priorities
 added to closed tickets are retrospective classification. Cancelled VIN-42 remains
 closed as not planned and archived in the project, not marked delivered.
 
@@ -140,7 +139,10 @@ The [checkpoint guidance](https://github.com/youneshenniwrites/fastapi-next-ecom
 
 ## Readable telemetry verification
 
-**1 October trace update:** VIN-223 verified one historical joined trace; its frontend release and filtered-description limitations are superseded for new traces by [VIN-230 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/230#issuecomment-5934081107). [PR #231](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/231) merged, main CI passed and development delivery succeeded. A new connected storefront → API → database trace shows readable fixed labels and the same release in both projects; the deployed browser bundle also carries the revision. Privacy and sampling remain unchanged, and old traces stay unchanged. VIN-232 is Done: [VIN-232 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/232#issuecomment-5935362557) confirms GET, HTTP 200 and connected storefront/API/database spans on the merged release. VIN-158’s hosted acceptance is verified: [same-instance proof](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/158#issuecomment-5938433495) establishes A429 → independent runner B401 → A429 and subsequent A401 retry on one actual limiter, with verified signed context and release `847092c`. [Cleanup](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/158#issuecomment-5938473213) confirms both development flags disabled, both apps redeployed and no diagnostic headers on either failed-login path. The canonical checklist advances to **21/29 (72%)** through merged [documentation closeout PR #245](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/245). VIN-158 is closed and its board card is Done. PR #240’s earlier 20/29 correction remains valid for its historical checkpoint; the identity outcome now has the evidence previously missing. Next: VIN-89 hosted cart recovery, then VIN-126 security headers and VIN-45 safe previews. Counters remain process-local; shared-NAT, reset/eviction and multi-instance limitations remain. VIN-238 stays Backlog for future automation refinement, reusing PR #244’s bounded probe without extra checklist credit. VIN-121 remains Done. The existing “prove or record unproven” cache-speed deadline outcome is recorded in [VIN-146 expiry disposition](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/146#issuecomment-5934521461); no speed improvement is claimed and VIN-146 remains open/Backlog. VIN-237 password visibility is Done in [PR #239](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/239). VIN-223, VIN-230, VIN-232 and VIN-237 add no checklist credit. The [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) owns remaining priorities.
+The [monitoring runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) preserves dated VIN-223/VIN-230/VIN-232
+hosted trace evidence, safe labels, release/HTTP metadata and sampling limitations.
+Historical filtered traces are unchanged; one connected sample is not a p95/p99
+baseline. Portfolio progress belongs to the canonical plan.
 
 ## Verified PR acceptance
 
@@ -148,21 +150,17 @@ VIN-158’s verification mechanism in [PR #244](https://github.com/youneshenniwr
 
 PR acceptance checklists list only outcomes actually verified in that PR. Pending CI/review is disclosed separately, and genuine post-merge verification stays open on the source issue until proven. Never tick unverified work, keep checked placeholders, or hide unfinished scope to imply completion. The versioned creation/ownership skills, PR template and delivery guidance are aligned in [PR #233](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/233); installed local guidance is also updated.
 
-## VIN-232 hosted HTTP metadata — 1 October 2026
-
-[PR #235](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/235) merged as `f4e630721184a8cfbb436cf5dd602971337c8002`; required PR/main CI and [normal development delivery](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/36887763871) passed. [Hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/232#issuecomment-5935362557) verifies one joined trace with GET, HTTP 200, matching frontend → backend parent IDs, a database child and matching development/release tags. Historical traces are unchanged; this is a connected sample, not a percentile baseline. VIN-232 is Done and adds no separate portfolio-baseline outcome; the canonical plan owns the current total.
-
 ### Deferred owner feedback: trace presentation
 
 Keep future trace naming work small and separate from VIN-232 and the remaining portfolio delivery priorities. Consider clearer directional labels, less redundant table columns and explicit code-owned mappings for useful framework operations after inspecting actual SDK envelopes. Generic fallback labels are deliberate privacy protection. Do not expose arbitrary operation strings merely because they match a regex; do not drop all sub-millisecond spans without evidence that their loss is acceptable. The monitoring runbook already explains bounded labels. No naming implementation or sampling change is authorized by recording this feedback.
 
 ### Claude project-wide feedback — checked 1 October 2026
 
-The feedback was reviewed against current code without treating the third-party recommendations as implementation instructions. Preserve the portfolio priority VIN-158 → VIN-89 → VIN-126.
+The feedback was reviewed against current code without treating the third-party recommendations as implementation instructions. VIN-158 is complete; follow the canonical portfolio plan for the next priority.
 
 | Feedback | Disposition |
 | --- | --- |
-| Process-memory limiter | Real per-instance limitation; “does not work” overstates it. VIN-158 owns hosted identity/configuration proof. Shared counters require a separate demonstrated requirement; no automatic Redis/Postgres replacement. |
+| Process-memory limiter | Real per-instance limitation; “does not work” overstates it. VIN-158 hosted identity/configuration proof and diagnostic cleanup are complete. Its same-instance proof does not establish distributed protection. Shared counters require a separate demonstrated requirement; no automatic Redis/Postgres replacement. |
 | Reservation recovery | No periodic sweep exists, but expiry webhooks and customer reconciliation already do. Candidate for a small future ticket: provider-authoritative automated recovery with escalation. It must not release uncertain stock solely because a deadline elapsed. |
 | JWT revocation and register enumeration | Real documented/observable tradeoffs. Candidate for scoped security decisions; token versioning needs migration and session semantics, not just a column. |
 | Password recovery and refunds | Reuse VIN-127 and VIN-128; do not duplicate or bundle unrelated account deletion/email verification. |

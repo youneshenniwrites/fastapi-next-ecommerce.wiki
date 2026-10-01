@@ -60,6 +60,7 @@ This is a usage illustration, not a complete form. Use anchors for navigation an
 - Associate errors with inputs and expose invalid state to assistive technology. Do not communicate failure through colour alone.
 - Empty or invalid submission must not navigate, reload or call the API.
 - Preserve separate login/registration constraints, pre-hydration guards, pending state and server error handling. Never trim or log passwords.
+- Passwords start masked; the accessible Show password/Hide password toggle preserves value and validation and is disabled while pending.
 - Backend validation remains authoritative. Client schemas improve feedback rather than replacing API validation.
 
 The PR includes field components, pinned library dependencies, schema tests and desktop/mobile browser verification (55 unit tests and 37 browser tests passed locally; two expected desktop skips). Do not copy examples that log or toast credential values.
@@ -68,7 +69,7 @@ The PR includes field components, pinned library dependencies, schema tests and 
 
 Catalog pages must preserve loading, empty results, failure/retry, not-found and out-of-stock states. Account screens distinguish pending, guest, authenticated and unavailable states; follow [Customer accounts](Customer-accounts) for session boundaries.
 
-Cart interactions are delivered through [#72](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/72) on top of the cart API: an in-memory CartProvider fed by same-origin session handlers, add-to-cart controls, navigation count, and a cart page with quantity forms, removal and backend-provided subtotal. Controls reuse these foundations with accessible quantity/removal feedback and authoritative backend GBP totals. Do not present an unimplemented purchase action as functional.
+Cart interactions are delivered through [#72](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/72) on top of the cart API: an in-memory CartProvider receiving a private server snapshot from Server Components, with writes through Server Actions, add-to-cart controls, navigation count, and a cart page with quantity forms, removal and backend-provided subtotal. Controls reuse these foundations with accessible quantity/removal feedback and authoritative backend GBP totals. Checkout and sandbox payment controls are implemented; document their separate hosted and production limits.
 
 ## Icons, imagery and accessibility
 
@@ -80,7 +81,7 @@ Keep visible keyboard focus. Existing base rules use a 2px warm outline with 4px
 
 From frontend, use the pinned CLI command documented in the repository: `npx --no-install shadcn add COMPONENT`. Review generated source and dependencies, use the local `@/lib/utils` cn helper, and commit the lockfile with exact direct dependency versions. Add only components needed by the feature.
 
-Each component change should record intended use, variants, interaction states and relevant examples here or in versioned guidance. Run the applicable lint/type/unit/build/browser checks; capture desktop/mobile evidence and check keyboard, focus, errors and reduced motion. Use the normal issue, self-review, external Codex review and CI process for code changes. Update this page when the implemented inventory or conventions change.
+Each component change should record intended use, variants, interaction states and relevant examples here or in versioned guidance. Run the applicable lint/type/unit/build/browser checks; capture desktop/mobile evidence and check keyboard, focus, errors and reduced motion. Use the normal issue, self-review, policy-selected external review and CI process for code changes. Update this page when the implemented inventory or conventions change.
 
 This initial handbook has no live component playground. Executable examples can be added later if needed; the component source remains the implementation reference.
 

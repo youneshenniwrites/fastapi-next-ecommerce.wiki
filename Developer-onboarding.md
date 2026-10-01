@@ -23,11 +23,16 @@ make demo
 
 `make dev` preserves or generates local credentials, installs locked Python dependencies, builds the API, starts PostgreSQL, applies migrations and waits for health. `make demo` seeds six fictional products only when the catalog is empty. Credentials are ignored by Git. `make down` stops the stack while preserving database data.
 
+Before starting the storefront, preserve an existing `.env.local`, or copy the
+example below if it is absent. Use `http://127.0.0.1:3000`, matching `APP_ORIGIN`
+exactly; the example enables loopback-only HTTP sessions for local development.
 Start the storefront in a terminal:
 
 ```sh
 cd frontend
 npm ci
+# Only if .env.local does not already exist:
+cp -n .env.example .env.local
 npm run dev
 ```
 
@@ -60,7 +65,7 @@ If a port is occupied, inspect its owner instead of stopping another service. Co
 
 ## Browser sessions
 
-For local session handlers, copy frontend/.env.example to frontend/.env.local and use http://127.0.0.1:3000, matching APP_ORIGIN exactly. The Next.js server handles credentials and cookies; registration and login forms are available at /register and /login. The [session guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) documents endpoints and failure behavior.
+The local environment setup above is required for session handlers. The Next.js server handles credentials and cookies; registration and login forms are available at /register and /login. The [session guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) documents endpoints and failure behavior.
 
 ## Domain compatibility
 

@@ -1,11 +1,6 @@
 # Delivery roadmap
 
-## Monitoring closeout — 30 September 2026
-
-[PR #219](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/219) merged as `79d7923`, after clean Codex review of `c454746` and passing application CI. Browser-session privacy protection, bounded commerce signals and development release attribution are delivered. The privacy prerequisite is complete. At that 30 September closeout, portfolio progress was **18/29 (62%)**; the current count is recorded below.
-
-**1 October trace update:** VIN-223 verified one historical joined trace; its frontend release and filtered-description limitations are superseded for new traces by [VIN-230 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/230#issuecomment-5934081107). [PR #231](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/231) merged, main CI passed and development delivery succeeded. A new connected storefront → API → database trace shows readable fixed labels and the same release in both projects; the deployed browser bundle also carries the revision. Privacy and sampling remain unchanged, and old traces stay unchanged. VIN-232 is Done: [VIN-232 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/232#issuecomment-5935362557) confirms GET, HTTP 200 and connected storefront/API/database spans on the merged release. VIN-158’s hosted acceptance is verified: [same-instance proof](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/158#issuecomment-5938433495) establishes A429 → independent runner B401 → A429 and subsequent A401 retry on one actual limiter, with verified signed context and release `847092c`. [Cleanup](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/158#issuecomment-5938473213) confirms both development flags disabled, both apps redeployed and no diagnostic headers on either failed-login path. The canonical checklist advances to **21/29 (72%)** through merged [documentation closeout PR #245](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/245). VIN-158 is closed and its board card is Done. PR #240’s earlier 20/29 correction remains valid for its historical checkpoint; the identity outcome now has the evidence previously missing. Next: VIN-89 hosted cart recovery, then VIN-126 security headers and VIN-45 safe previews. Counters remain process-local; shared-NAT, reset/eviction and multi-instance limitations remain. VIN-238 stays Backlog for future automation refinement, reusing PR #244’s bounded probe without extra checklist credit. VIN-121 remains Done. The existing “prove or record unproven” cache-speed deadline outcome is recorded in [VIN-146 expiry disposition](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/146#issuecomment-5934521461); no speed improvement is claimed and VIN-146 remains open/Backlog. VIN-237 password visibility is Done in [PR #239](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/239). VIN-223, VIN-230, VIN-232 and VIN-237 add no checklist credit. The [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) owns remaining priorities.
-
+This page indexes delivered capabilities. Current priorities, progress and blockers belong to the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md); daily handoffs and evidence belong to [VIN-155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155).
 
 ## Completed foundation
 
@@ -22,7 +17,7 @@
 - Signed-in cart storefront: add/update/remove controls, persistence and account isolation with desktop/mobile verification and [customer walkthrough](Cart-storefront) (#72 / PR #80).
 - Public-demo abuse throttling: fixed-window 429s on auth/write endpoints with documented limits and headers (#109, eviction follow-up #115).
 - Development auto-delivery from verified main revisions, mirroring the production gate (#108, hostname fix #113).
-- Application observability: Sentry error/tracing SDKs in the API and storefront with scrubbing and quota guardrails (#121, backend #122, frontend #123); activation requires completed privacy tests, configuration and live verification under VIN-121.
+- Application observability: Sentry error/tracing SDKs in the API and storefront with scrubbing and quota guardrails (#121, backend #122, frontend #123); development monitoring is verified under VIN-121 and joined traces under VIN-223. Production activation is outside that rollout.
 - Typed SQLAlchemy 2.0 models across the API with identical schema (no migration change), plus the framework audit (#132/#133); its refresh-import and infrastructure-provider classifications were corrected during the September 19 audit.
 
 - Owned order drafts and immutable GBP snapshots (VIN-118 / PR #177), followed by atomic placement with stock protection and customer-scoped idempotency (VIN-119 / PR #181).
@@ -69,14 +64,14 @@ PR #191 delivered the [deliver-ticket workflow](https://github.com/youneshenniwr
 
 PR #192 also delivered [connector-facing review guidance](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/AGENTS.md#review-guidelines): inspect related entry points and consolidate root causes. This guides review behavior without guaranteeing exhaustive or single-round approval.
 
-Payment implementation and automated correctness evidence are delivered: **16/29 verified outcomes (55%)** in the canonical checklist. VIN-30 is Done: development Stripe payment, cancellation, expiry and duplicate expiry webhook delivery passed. Stock restored from 28 to 29 and stayed 29 after replay. Direct database counters were not inspected. Next priority is VIN-121 privacy-safe monitoring. Documentation closeout: [PR #196](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/196).
+Payment and monitoring acceptance are verified. Use the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) for the next story and current progress; [payment evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/sandbox-payments.md#hosted-development-evidence--23-september-2026) preserves the earlier checkpoint.
 
-## Privacy prerequisite — 25 September 2026
+## Telemetry scope
 
-[PR #203](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/203) merged backend/frontend telemetry filtering, serialized SDK privacy tests, route-template metric labels and conditional source-map upload. Application CI passed on the PR head. At that merge, browser session-envelope assessment, development configuration and hosted evidence remained; the 30 September closeout above is the current status. This merge does not activate Sentry or increase the canonical completion count. See the [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) and [VIN-121 handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121).
-
-## Planned telemetry refinement
-
-The owner approved documentation refinement only on 25 September. [VIN-121](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121) now specifies safe checkout/webhook/inventory logs, request rate/technical errors/p95 duration, payment processing health and frontend/API/dependency trace evidence. Expected declines are separate from technical failures; sampled counts are not total traffic. New signals still require privacy allowlist and serialized-envelope verification before hosted activation.
-
-Optional browser LCP/INP/CLS measurement is [VIN-204](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/204), low-priority Backlog after VIN-121, not an additional portfolio completion gate. No extra vendor, Collector or paid infrastructure is included. Canonical plan refinement merged in [PR #205](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/205); the issue contains the detailed acceptance and proving vehicles. No implementation or telemetry configuration changed tonight.
+The [monitoring runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) explains delivered checkout/webhook/inventory
+signals, privacy allowlists and joined development traces. Expected declines are
+separate from technical failures; sampled traces are not total traffic or a
+percentile baseline. New signals require serialized-envelope verification.
+Optional browser LCP/INP/CLS belongs to [VIN-204](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/204),
+not another portfolio completion gate. No extra vendor, Collector or paid service
+is included.

@@ -34,6 +34,6 @@ Be candid: customer sessions and non-payment checkout are merged; sandbox paymen
 
 Use the [portfolio plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio.md) to keep answers aligned with implementation.
 
-## Next design proposal
+## Implemented customer session decision
 
-The [customer-session proposal for #24](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) records cookie, origin, expiry, logout and testing decisions before implementation. It is proposed behavior, not a delivered session system.
+The [customer-session design for VIN-24](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md) records implemented cookie, origin, expiry, logout and testing boundaries. HttpOnly host-only cookies keep bearer tokens out of client code; exact trusted origins protect writes. Logout clears the browser cookie without revoking a copied JWT. Password recovery and email verification remain separate follow-ups.

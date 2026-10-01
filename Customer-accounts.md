@@ -2,7 +2,8 @@
 
 The account milestone covers registration, sign-in, private profile navigation and
 sign-out. The signed-in [cart storefront](Cart-storefront) is delivered as well.
-Checkout, payments, password recovery and email verification are separate work.
+Checkout and sandbox payments are delivered in subsequent milestones. Password
+recovery and email verification remain future work.
 Use the [delivery board](https://github.com/users/youneshenniwrites/projects/1)
 for their current status.
 
@@ -19,6 +20,8 @@ elsewhere; development and production have separate accounts and databases.
 | View profile | Select My account. | Only the signed-in customer's email and membership date appear. |
 | Sign out | Select Sign out on the account page. | Return to `/login`; opening `/account` now shows the sign-in prompt. |
 
+Password inputs start masked. Their accessible Show password/Hide password
+control preserves the value and validation, and is disabled while submission is pending.
 On first load the form waits for its scripts before accepting input. Empty or
 incomplete submissions focus the invalid field without sending a login request.
 Guest sign-in links use client navigation; successful login/logout and

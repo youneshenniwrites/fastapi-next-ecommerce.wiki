@@ -1,19 +1,14 @@
 # Architecture and tools
 
-## Monitoring closeout — 30 September 2026
-
-[PR #219](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/219) merged as `79d7923`, after clean Codex review of `c454746` and passing application CI. Browser-session privacy protection, bounded commerce signals and development release attribution are delivered. The privacy prerequisite is complete. At that 30 September closeout, portfolio progress was **18/29 (62%)**; the current count is recorded below.
-
-**1 October trace update:** VIN-223 verified one historical joined trace; its frontend release and filtered-description limitations are superseded for new traces by [VIN-230 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/230#issuecomment-5934081107). [PR #231](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/231) merged, main CI passed and development delivery succeeded. A new connected storefront → API → database trace shows readable fixed labels and the same release in both projects; the deployed browser bundle also carries the revision. Privacy and sampling remain unchanged, and old traces stay unchanged. VIN-232 is Done: [VIN-232 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/232#issuecomment-5935362557) confirms GET, HTTP 200 and connected storefront/API/database spans on the merged release. VIN-158’s hosted acceptance is verified: [same-instance proof](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/158#issuecomment-5938433495) establishes A429 → independent runner B401 → A429 and subsequent A401 retry on one actual limiter, with verified signed context and release `847092c`. [Cleanup](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/158#issuecomment-5938473213) confirms both development flags disabled, both apps redeployed and no diagnostic headers on either failed-login path. The canonical checklist advances to **21/29 (72%)** through merged [documentation closeout PR #245](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/245). VIN-158 is closed and its board card is Done. PR #240’s earlier 20/29 correction remains valid for its historical checkpoint; the identity outcome now has the evidence previously missing. Next: VIN-89 hosted cart recovery, then VIN-126 security headers and VIN-45 safe previews. Counters remain process-local; shared-NAT, reset/eviction and multi-instance limitations remain. VIN-238 stays Backlog for future automation refinement, reusing PR #244’s bounded probe without extra checklist credit. VIN-121 remains Done. The existing “prove or record unproven” cache-speed deadline outcome is recorded in [VIN-146 expiry disposition](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/146#issuecomment-5934521461); no speed improvement is claimed and VIN-146 remains open/Backlog. VIN-237 password visibility is Done in [PR #239](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/239). VIN-223, VIN-230, VIN-232 and VIN-237 add no checklist credit. The [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) owns remaining priorities.
-
+This page explains implemented boundaries. The [monitoring runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) records verified development signals and trace samples; the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) owns remaining acceptance.
 
 ## Components and responsibilities
 
 | Component | Tools | Responsibility |
 | --- | --- | --- |
-| Storefront | Next.js App Router, React, TypeScript, Tailwind v4, shadcn/ui | Responsive VINDOR catalog, detail pages, client filtering/sorting, loading, empty and error states |
-| API | Python, FastAPI, Pydantic | Request validation, authentication, authorization, product operations and customer cart quantities |
-| Persistence | SQLAlchemy, PostgreSQL | Store users, products and cart lines; enforce database constraints |
+| Storefront | Next.js App Router, React, TypeScript, Tailwind v4, shadcn/ui | Catalog, accounts, cart, checkout and order history; responsive state/error handling |
+| API | Python, FastAPI, Pydantic | Request validation, authentication, authorization, product/cart operations, order placement and sandbox payment lifecycle |
+| Persistence | SQLAlchemy, PostgreSQL | Store users, products, cart lines, orders and payment state; enforce database constraints |
 | Schema changes | Alembic | Apply versioned database migrations |
 | API contract | OpenAPI 3.1, Swagger UI, ReDoc, openapi-typescript, openapi-fetch | Describe endpoints, explore requests and generate frontend types |
 | Local runtime | Docker Compose, uv, npm | Start services and install locked dependencies |
@@ -44,7 +39,7 @@ Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching a
 
 Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on login. Login returns a JWT bearer token. Protected endpoints check the active user; product writes require an active admin. Public registration creates customers only. Next.js provides registration/login screens and server-mediated registration, login, profile and logout handlers. The bearer token is stored in a host-only HttpOnly cookie; FastAPI remains authoritative for active-user checks and expiry. Registration/login screens are delivered (#25 / #64). Profile/account navigation and sign-out are delivered in #26 / #66. The [complete account journey](Customer-accounts) is verified on desktop and mobile (#27).
 
-Prices use Decimal / NUMERIC(12,2) and serialize as exact two-place strings in GBP. Frontend money logic uses integer pennies. Database constraints and API validation protect catalog values; future order totals must also be calculated by the backend.
+Prices use Decimal / NUMERIC(12,2) and serialize as exact two-place strings in GBP. Frontend money logic uses integer pennies. Database constraints and API validation protect catalog values; order totals are calculated by the backend from immutable price snapshots.
 
 ## Contract flow
 
@@ -107,7 +102,7 @@ The API is delivered in [PR #79](https://github.com/youneshenniwrites/fastapi-ne
 
 ## Observability
 
-Errors, traces, logs, and metrics are intended for Sentry after VIN-121 privacy tests, configuration and live verification pass; without them both runtimes stay silent. Sampling, quota guardrails, and privacy scrubbing (auth headers, credential headers, sensitive body/query keys, user PII) are documented in the [versioned runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md). The browser key is public by design; all other DSNs are server-only environment variables.
+Development errors, traces, logs and metrics are verified under VIN-121, with joined trace proof in VIN-223 and safe labels/release/HTTP metadata in VIN-230/VIN-232. Missing DSNs keep telemetry silent; new signal channels require privacy tests before activation. Production activation is outside this rollout. Sampling, quota guardrails, and privacy scrubbing (auth headers, credential headers, sensitive body/query keys, user PII) are documented in the [versioned runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md). The browser key is public by design; all other DSNs are server-only environment variables.
 
 
 ## Rate-limit identity
@@ -128,7 +123,3 @@ for progress, not a separate Wiki checklist.
 ## Order placement and payment boundary
 
 VIN-118 stores owned draft orders with immutable GBP snapshots. VIN-119 (merged PR #181) revalidates cart, prices and stock, then atomically claims inventory, places the order and removes purchased cart lines. Customer-scoped idempotency supports retries after response loss. Placement is not payment. VIN-120 exposes checkout and order history in merged PR #188 (hosted checkout and history verified); VIN-30 adds hosted sandbox Checkout, verified webhooks, expiry/cancellation and exactly-once inventory release in [PR #194](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/194), merged as `0e89efd`. Development sandbox purchase, cancellation, expiry and replay evidence are verified; production payments remain off. See [ADR 0002](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/decisions/0002-order-transactions.md).
-
-## Privacy prerequisite — 25 September 2026
-
-[PR #203](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/203) merged backend/frontend telemetry filtering, serialized SDK privacy tests, route-template metric labels and conditional source-map upload. Application CI passed on the PR head. At that merge, browser session-envelope assessment, development configuration and hosted evidence remained; the 30 September closeout above is the current status. This merge does not activate Sentry or increase the canonical completion count. See the [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/observability.md) and [VIN-121 handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/121).
