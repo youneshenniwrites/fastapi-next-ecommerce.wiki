@@ -187,3 +187,9 @@ The feedback was reviewed against current code without treating the third-party 
 | Fulfilment, categories, variants and admin product UI | Product expansion outside the current demo finish line. |
 
 This register stores the feedback and its disposition. Candidate items are not active work, completed acceptance, or newly created issues. Refine only the selected next item into an independently testable ticket before implementation.
+
+### HTTP header rollout — 2 October 2026
+
+[PR #254](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/254) deployed the report-only stage as `ec29964` through gated development/production delivery. Both hosted API documentation UIs passed nonce equality, Swagger health execution and ReDoc worker search with zero observed DOM policy reports. Hosted development storefront HTML omitted framework-script nonces despite its fresh policy nonce and private/no-store caching; this is a failed acceptance check, not a completed CSP outcome. Enforcement stays off until corrected hosted behavior is verified.
+
+[VIN-126](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/126) retains the exact revision, failed evidence and corrective PR. A disposable local fixture reproduces the missing nonce by stripping standard CSP request headers during internal forwarding. The guarded compatibility patch and later promotion remain within that active ticket; no additional portfolio credit is granted by partial merges. Follow the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) and [policy runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/security-headers.md).
