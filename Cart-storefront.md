@@ -41,10 +41,14 @@ revalidated at atomic order placement. Placement claims inventory; the subsequen
 sandbox payment lifecycle releases unpaid cancelled/expired stock exactly once.
 See [order decisions](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/decisions/0002-order-transactions.md).
 
-A timed-out mutation has an uncertain outcome: the UI offers recovery and
-refreshes rather than repeating the write. Background refreshes conceal private
-content until identity revalidates, without removing the activation target from
-the tab order.
+A timed-out mutation has an uncertain outcome: the UI offers an explicit fresh
+read rather than repeating the write. Pending identity checks conceal private
+controls with native `inert`, removing them from keyboard navigation until the
+current account is verified. Known-offline action failures keep recovery feedback
+available and skip automatic route refresh; reconnecting and deliberately retrying
+the read restores authoritative state. The online hint does not detect every
+outage or cancel an already dispatched write. General delayed-write ordering
+remains a documented limitation.
 
 ## Reproduce the automated evidence
 
@@ -71,6 +75,18 @@ browser emulation, not a physical-device test.
 | Architecture, flows and manual walkthrough | [cart storefront design](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-storefront.md) |
 | Cart API contract | [cart API design](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/cart-api.md) |
 
-Known follow-up: intermittent post-write timeout recovery is tracked in
-[#89](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/89);
-the test stays enabled.
+## Verified recovery checkpoint — 2 October 2026
+
+[PR #252](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/252)
+fixes the demonstrated Next.js mutation-deadline signal loss and known-offline
+refresh failure. The enabled desktop/mobile recovery regressions passed 24 local
+repeats without retries; the complete suite passed 129 tests with two existing
+skips. These demonstrated causes do not explain every historical intermittent
+symptom.
+
+[Normal development deployment](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/37039903815)
+published reviewed release `a03545d`. The [VIN-89 hosted evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/89#issuecomment-5957737474)
+records persistence, one client-only disconnected action and explicit read recovery,
+independent fictional carts, and returned-tab account switching. Both tested carts
+were emptied and browser sessions signed out. No orders were placed or inventory
+changed. Failed transport alone is not proof that a write never committed.

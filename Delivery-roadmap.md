@@ -21,7 +21,7 @@ This page indexes delivered capabilities. Current priorities, progress and block
 - Typed SQLAlchemy 2.0 models across the API with identical schema (no migration change), plus the framework audit (#132/#133); its refresh-import and infrastructure-provider classifications were corrected during the September 19 audit.
 
 - Owned order drafts and immutable GBP snapshots (VIN-118 / PR #177), followed by atomic placement with stock protection and customer-scoped idempotency (VIN-119 / PR #181).
-- Account fixture and cart actionability regression corrections (VIN-89 / PR #187); broader recovery and hosted acceptance remain open.
+- Cart fixture/actionability corrections (PR #187), followed by demonstrated mutation-deadline and offline-recovery fixes (VIN-89 / PR #252). [Hosted persistence, recovery and account isolation](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/89#issuecomment-5957737474) passed for reviewed release `a03545d`; see [cart boundaries and retained limits](Cart-storefront#boundaries-and-limitations).
 
 ### Retrospective record
 
