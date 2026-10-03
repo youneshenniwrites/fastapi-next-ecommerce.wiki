@@ -207,6 +207,18 @@ The later nonce correction in [PR #255](https://github.com/youneshenniwrites/fas
 
 ### Restore checkpoint and feedback — 3 October 2026
 
-[VIN-258](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/258) now has a successful local disposable PostgreSQL restore and verified cleanup at clean `7a6301e`. [PR #268](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/268) has clean Codex review; it remains open because the complete frontend audit flags an unchanged unpatched development-tool dependency. [VIN-269](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/269) records the owner-authorized separate investigation and upstream blocker. No hosted recovery or completed delivery is claimed; the canonical count remains 24/29 (83%).
+[VIN-258](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/258) now has a successful local disposable PostgreSQL restore and verified cleanup at clean `7a6301e`. [PR #268](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/268) has clean Codex review and awaits final synchronization and protected delivery. The shared audit blocker now has an owner-approved exception delivered in [PR #275](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/275). [VIN-269](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/269) stays open for upstream remediation. No hosted recovery or completed delivery is claimed; the canonical count remains 24/29 (83%).
 
 The owner's security/logging feedback was independently checked against clean main. Nonce equality/freshness, deny behavior, spoofed forwarding and documentation-browser CSP checks already exist. The [security runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/security-headers.md) separates trusted application schemes from Vercel edge HSTS. Optional policies require compatibility decisions, particularly Swagger OAuth. The unused `core/logging.py` is initial scaffolding; active logging is in `main.py` and `core/observability.py`, not CloudWatch. Removing that misleading placeholder is a future cleanup candidate, not a demonstrated monitoring defect or active implementation. Tests were inspected for this feedback, not rerun by the investigator. No separate duplicate ticket was created.
+
+
+## Temporary dependency risk acceptance — 3 October 2026
+
+The complete audit still reports the existing development-tool `braces` advisory.
+The owner-approved exception expires **10 October 2026 at 23:59 UTC**; it is accepted
+risk, not a security fix. Exact dependency-file hashes and advisory paths restrict
+its scope. Other findings, runtime exposure, changed dependencies, invalid audit
+evidence and expiry fail; runtime auditing remains mandatory and clean. Full raw
+reports and the explicit accepted-risk job summary remain visible. No protected
+check is disabled. The [versioned policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/tooling.md#temporary-vin-269-tooling-exception--expires-10-october-2026)
+owns the command, scope and removal rules; do not extend or repin it silently.
