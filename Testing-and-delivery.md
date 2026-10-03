@@ -15,19 +15,34 @@ The verified baseline through PR #23 includes **79 backend tests, four frontend 
 
 ## Frontend CI execution
 
-The existing quality and production-browser jobs run on separate runners concurrently.
-Both named checks must pass; development/production delivery requires the entire
-exact-main frontend workflow to succeed. A standalone build artifact alone is not
-release approval.
+Frontend quality checks run alongside three browser-test groups on separate runners.
+Each group builds the same revision and uses its own disposable API/database and
+fault fixtures. Tests remain single-worker inside each group because those fixtures
+share mutable state. Every test project, retry and private-data artifact restriction
+is preserved.
 
-The browser job uses the official version/digest-pinned Playwright container with
-preinstalled Chromium and operating-system dependencies, while retaining pinned
-Node/npm/Python, locked package installs and every existing browser scenario. Its
-SDK-version and browser-launch check fails if the runtime becomes incompatible.
-Browser tests remain single-worker because stock and fault fixtures share state.
-See the [versioned CI guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/ci.md#frontend-browser-runtime-vin-146)
-for maintenance and [VIN-146](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/146)
-for measured results and limits; timing observations are not an SLA.
+The existing required **Frontend · Production build and browser tests** check
+waits for all three groups. Failed, cancelled or unexpectedly skipped groups cannot
+pass it. Successful groups produce a combined report, and the validated standalone
+build is published only after all groups pass. Development/production delivery
+still requires the entire exact-main frontend workflow; a build artifact alone is
+not release approval. Docs-only PRs retain the existing explicit browser skip.
+
+Each browser group uses the official version/digest-pinned Playwright container
+with preinstalled Chromium and system dependencies, pinned Node/npm/Python and
+locked dependencies. Its SDK-version and real browser-launch guard remain enabled.
+
+[PR #281](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/281)
+merged this change. Its verified PR run took **4m45s versus 7m56s** for the prior
+main baseline, with the same 141 cases (139 passed, two intentional skips) and
+421 unit tests. Aggregate runner duration increased from 548s to 771s: faster
+feedback trades additional concurrent setup/build work for lower elapsed time.
+This comparison is not a guaranteed average or deployment-time claim.
+The earlier VIN-146 setup/overlap change saved 40 seconds in its comparable main
+run; it did not speed up browser execution itself.
+
+See the [versioned CI guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/ci.md#browser-parallelism-follow-up-vin-280)
+and [VIN-280 evidence and main verification](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/280).
 
 ## PR coverage comparisons
 
@@ -39,7 +54,8 @@ Regression gates build on the comparison: line and branch coverage may decline b
 flowchart TD
     P[Pull request] --> B[Backend quality, PostgreSQL and container checks]
     P --> F[Frontend lint, types, contract and unit tests]
-    P --> E[Production build and browser tests]
+    P --> S[Three isolated production-build/browser shards]
+    S --> E[Require all shards, merge reports and validate build]
     P --> A[Dependency audits]
     B --> R[Review exact passing commit]
     F --> R
