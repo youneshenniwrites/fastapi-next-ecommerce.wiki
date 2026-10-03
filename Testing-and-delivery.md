@@ -37,7 +37,9 @@ merged this change. Its verified PR run took **4m45s versus 7m56s** for the prio
 main baseline, with the same 141 cases (139 passed, two intentional skips) and
 421 unit tests. Aggregate runner duration increased from 548s to 771s: faster
 feedback trades additional concurrent setup/build work for lower elapsed time.
-This comparison is not a guaranteed average or deployment-time claim.
+The [first merged-main run](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/37158639251)
+confirmed **4m44s**, again 139 passed with two intentional skips and no retries.
+These observations are not a guaranteed average or deployment-time claim.
 The earlier VIN-146 setup/overlap change saved 40 seconds in its comparable main
 run; it did not speed up browser execution itself.
 
