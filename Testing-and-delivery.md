@@ -4,7 +4,7 @@
 
 | Area | Checks | Evidence |
 | --- | --- | --- |
-| Backend quality | Ruff lint/format, export consistency, isolated tests and coverage | Test logs and coverage XML |
+| Backend quality | Ruff lint/format, scoped service types/rejection proof, export consistency, isolated tests and coverage | Test logs and coverage XML |
 | PostgreSQL integration | Full tests against a disposable PostgreSQL database | Database-backed test results |
 | Container startup | Image build, migration/startup, HTTP smoke, schema rollback/reapply | Runtime and migration evidence |
 | Frontend quality | Prettier, ESLint, TypeScript, OpenAPI drift, Vitest coverage | Type/contract checks and LCOV |
@@ -12,6 +12,25 @@
 | Dependency auditing | Python and npm audits on changes and a schedule | Audit reports |
 
 The verified baseline through PR #23 includes **79 backend tests, four frontend unit tests and six browser tests**. Backend coverage has an 85% minimum. Current frontend unit coverage includes libraries and selected components, not the whole UI; browser tests exercise rendering and API integration. Counts alone do not establish production readiness.
+
+## Scoped order and payment types
+
+[PR #284](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/284)
+merged on 4 October after clean final-commit Codex review and passing CI.
+`make typecheck` checks the order/payment services, Stripe adapter and their shared
+payment interfaces with pinned strict mypy. `make check` and backend quality CI
+use the same target. Four temporary rejection examples verify wrong order IDs,
+invalid terminal states, unchecked nullable checkout URLs and incorrect provider
+return assignments. [Versioned commands and scope](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/tooling.md#scoped-backend-service-types-vin-261)
+remain authoritative; other backend files are outside this strict gate.
+
+The separate runtime guards reject a reproduced placement/payment race before
+creating an unidentified request, and retain reservations when saved requests are
+missing. All 348 PostgreSQL tests, container/schema smoke checks and browser shards
+passed. Local coverage was 94.81%; the API contract and runtime dependencies are
+unchanged. This is scoped verification, not a repository-wide typing claim.
+[VIN-261](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/261)
+holds delivery evidence. The canonical plan and VIN-155 hold current progress.
 
 ## Frontend CI execution
 
@@ -131,7 +150,7 @@ On 4 October the owner explicitly moved automatic enforcement outside VIN-155's
 demo completion requirements. VIN-38 remains open in the post-demo backlog.
 Current-commit verified external reviews, resolved conversations, applicable CI
 and protected merges still apply; no branch protection was weakened. Scoped
-service typing and the final demo package remain the next demo outcomes.
+service typing is delivered through PR #284; the final demo package remains.
 
 
 The owner merged #37 and authorized completing #35 with remaining enforcement work deferred to [#38](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/38) in Backlog. A new PR can inherit an old status attached to the same SHA. The status therefore remains informational; safe PR-specific enforcement, protection coverage and recovery verification are not yet delivered. Existing CI and conversation protections remain, with no human approval count. This delivery-specific exception is not a blanket waiver of external review for future PRs.
