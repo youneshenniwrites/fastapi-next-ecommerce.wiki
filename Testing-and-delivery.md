@@ -46,6 +46,24 @@ run; it did not speed up browser execution itself.
 See the [versioned CI guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/ci.md#browser-parallelism-follow-up-vin-280)
 and [VIN-280 evidence and main verification](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/280).
 
+## Focused demo accessibility verification
+
+VIN-259's bounded journey is verified: catalog, sign-in, cart, checkout, sandbox
+return and order history have desktop/mobile keyboard and automated checks.
+PR #273 fixed 320px catalog overflow; [PR #282](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/282)
+fixed account-link hydration and a test that scanned the product-loading screen
+before navigation completed. Three hydration regressions failed before the repair
+and pass afterward; six complete keyboard journeys passed without retries.
+
+After [development delivery](https://github.com/youneshenniwrites/fastapi-next-ecommerce/actions/runs/37224305159)
+of `5ebde00`, twelve read-only guest route/viewport checks at 320×740 and 1280×900
+passed with no hydration errors or axe violations. Skip-link focus, visible focus
+indicators, mobile-menu keyboard/Escape/focus return and compact action layout
+passed. No hosted customer writes were made. This is focused demo evidence, not
+full WCAG certification, screen-reader speech verification or Stripe-hosted
+conformance. See the [versioned evidence guide](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/accessibility-journey.md)
+and [VIN-259 closeout](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/259).
+
 ## PR coverage comparisons
 
 The `PR coverage comparison` workflow tests the exact pull-request head and its Git merge base with each revision's locked dependencies, then compares compatible backend/frontend totals and coverage of changed measured executable lines. Missing or incompatible baselines are reported as unavailable without inferring a pass, and failed head tests fail the job. Comparison summaries and reports are retained for 14 days as supporting evidence alongside existing thresholds. See [coverage comparisons](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/coverage-comparison.md).
@@ -108,6 +126,13 @@ The informational PR status named **Codex review** shows a pending indicator and
 Review activity resumed on 19 September 2026. Retire the date-bound outage instruction: normal review evidence remains required. The later owner-authorized bounded-review policy is recorded in the repository; the narrow pure-sync carry-forward procedure merged in PR #162 (`aceea1d`). It is a manual, evidence-backed exception, not automated enforcement: both original reviews, exact-diff/merge-tree proof, interaction assessment and current-head CI remain required. A completed result after merge does not prove pre-merge approval. See the [review gate](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/codex-review.md).
 
 ## Deferred enforcement
+
+On 4 October the owner explicitly moved automatic enforcement outside VIN-155's
+demo completion requirements. VIN-38 remains open in the post-demo backlog.
+Current-commit verified external reviews, resolved conversations, applicable CI
+and protected merges still apply; no branch protection was weakened. Scoped
+service typing and the final demo package remain the next demo outcomes.
+
 
 The owner merged #37 and authorized completing #35 with remaining enforcement work deferred to [#38](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/38) in Backlog. A new PR can inherit an old status attached to the same SHA. The status therefore remains informational; safe PR-specific enforcement, protection coverage and recovery verification are not yet delivered. Existing CI and conversation protections remain, with no human approval count. This delivery-specific exception is not a blanket waiver of external review for future PRs.
 
