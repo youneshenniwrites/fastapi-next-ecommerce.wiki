@@ -1,6 +1,6 @@
 # Delivery roadmap
 
-This page indexes delivered capabilities. Current priorities, progress and blockers belong to the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md); daily handoffs and evidence belong to [VIN-155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155).
+This page indexes delivered capabilities. Current priorities, progress and blockers belong to the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md); completed demo evidence belongs to [VIN-155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155), and new catalog handoffs belong to [VIN-288](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/288).
 
 ## Completed foundation
 
@@ -44,7 +44,7 @@ VIN-120 checkout, confirmation and history merged in [PR #188](https://github.co
 
 The [single portfolio completion plan and checklist](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
 owns the sequence, progress and blockers. [VIN-155 / ISSUE #155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)
-is the handoff/evidence index; the board owns workflow state. This Wiki does not
+is the completed-demo evidence index; new work uses its own epic. The board owns workflow state. This Wiki does not
 maintain a duplicate checklist.
 
 Issue keys use VIN plus the actual GitHub issue number. **VIN-158 / ISSUE #158**
@@ -57,6 +57,25 @@ are distinguished from operational verification and completed parent acceptance.
 Additional controls such as static backend typing, code scanning and required-check rules should address a demonstrated need and arrive in focused PRs. Legacy AWS infrastructure is reference material, not the approved hosting path.
 
 Background context: [portfolio objective](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio.md) and [implementation roadmap](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/roadmap.md).
+
+## Planned customer expansion
+
+The owner selected a workspace/home-office catalog of up to 100 products, with
+roughly 60 as a planning target. [VIN-288](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/288)
+links the five catalog stories and their dependencies. The first unblocked story
+is full-catalog queries in VIN-289; feature implementation remains paused while
+planning is finalized. The versioned plan update is [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301), pending review.
+
+Use the [Customer features view](https://github.com/users/youneshenniwrites/projects/1/views/3)
+for the shopping roadmap and the [Technical improvements view](https://github.com/users/youneshenniwrites/projects/1/views/4)
+for security, monitoring, CI and feature-flag discovery. Priorities and acceptance
+stay on the source issues rather than a second checklist here.
+
+[Catalog administration (VIN-295)](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/295)
+is explicitly deferred; single-shop versus separate-shop discovery remains open.
+[VIN-300](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/300)
+saves later account and purchase-support work. These are new roadmaps, not extra
+requirements for the completed demo.
 
 ## Ticket execution
 

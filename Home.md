@@ -1,6 +1,6 @@
 # VINDOR engineering handbook
 
-For current progress, priorities and acceptance, read the [canonical portfolio plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) and [VIN-155 handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155). The [board](https://github.com/users/youneshenniwrites/projects/1) owns workflow state.
+For current priorities and acceptance, read the [canonical portfolio plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md). [VIN-155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155) retains the completed demo evidence; [VIN-288](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/288) owns the next planned catalog release. The board separates [Customer features](https://github.com/users/youneshenniwrites/projects/1/views/3) and [Technical improvements](https://github.com/users/youneshenniwrites/projects/1/views/4), using shared issue cards. The corresponding plan update is in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301), pending review.
 
 VINDOR is a fictional desk-accessories shop built as a senior software engineering portfolio. It demonstrates clear service responsibilities, precise money handling, an explicit API contract, reproducible setup, and automated verification.
 
