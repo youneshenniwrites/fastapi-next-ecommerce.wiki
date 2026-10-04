@@ -150,7 +150,7 @@ On 4 October the owner explicitly moved automatic enforcement outside VIN-155's
 demo completion requirements. VIN-38 remains open in the post-demo backlog.
 Current-commit verified external reviews, resolved conversations, applicable CI
 and protected merges still apply; no branch protection was weakened. Scoped
-service typing is delivered through PR #284; the final demo package remains.
+service typing is delivered through PR #284; VIN-262 verifies the final demo package.
 
 
 The owner merged #37 and authorized completing #35 with remaining enforcement work deferred to [#38](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/38) in Backlog. A new PR can inherit an old status attached to the same SHA. The status therefore remains informational; safe PR-specific enforcement, protection coverage and recovery verification are not yet delivered. Existing CI and conversation protections remain, with no human approval count. This delivery-specific exception is not a blanket waiver of external review for future PRs.
@@ -260,7 +260,7 @@ The later nonce correction in [PR #255](https://github.com/youneshenniwrites/fas
 
 ### Backlog refinement — 2 October 2026
 
-[VIN-155’s current priority handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155) links the bounded remaining demo stories and wider backlog dispositions. Source issues own scope, dependencies, proving vehicles and unresolved decisions; the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) is the sole checklist, now **24/29 (83%)** after VIN-45's verified closeout. Demo restore/accessibility are separate from broader enterprise guarantees. Unstarted work stays Backlog; next is VIN-258's disposable fictional restore, for a later session.
+[VIN-155’s current priority handoff](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155) links the bounded remaining demo stories and wider backlog dispositions. Source issues own scope, dependencies, proving vehicles and unresolved decisions; the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) is the sole checklist. At that 2 October checkpoint, VIN-45 was verified and VIN-258 restore was next; subsequent restore, accessibility, typing and final-package closeouts supersede that historical priority. These bounded demo checks are separate from broader enterprise guarantees.
 
 [PRs #264](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/264), [#265](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/265) and [#266](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/266) delivered guarded manual frontend previews, exact-origin sessions and operator guidance. One completing protected preview from reviewed `6d46eff` passed the full fictional login/cart/account/host-isolation journey, exact source identity, enforced HTTPS/security headers and all five application-origin cases. [VIN-45's complete evidence](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/45#issuecomment-5962642115) records results and limits. Test carts were emptied and both sessions signed out. The owner separately approved replacing the existing unidentified Hobby share link; the dashboard test link had no automatic expiry and was revoked immediately after the probe. Private local file/clipboard were cleared and the receiver stopped. No persistent project-wide bypass was created.
 
@@ -269,7 +269,7 @@ The later nonce correction in [PR #255](https://github.com/youneshenniwrites/fas
 
 ### Restore checkpoint and feedback — 3 October 2026
 
-[VIN-258](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/258) is verified after [PR #268](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/268) merged. A clean merged-revision rehearsal of `0f547cb` on 3 October verified separate local PostgreSQL source/target, schema/data/sequences, catalog/login/cart/order ownership, corrupted-archive rejection and cleanup. The [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/restore-rehearsal.md) distinguishes the measured 0.083-second restore of tiny fictional data from hosted recovery guarantees. No cloud database was accessed. The source issue contains the complete sanitized evidence and exact review scope. The [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) remains the progress source; its versioned closeout update is pending. VIN-269 remains open for upstream remediation under the approved temporary exception below.
+[VIN-258](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/258) is verified after [PR #268](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/268) merged. A clean merged-revision rehearsal of `0f547cb` on 3 October verified separate local PostgreSQL source/target, schema/data/sequences, catalog/login/cart/order ownership, corrupted-archive rejection and cleanup. The [runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/restore-rehearsal.md) distinguishes the measured 0.083-second restore of tiny fictional data from hosted recovery guarantees. No cloud database was accessed. The source issue contains the complete sanitized evidence and exact review scope. The [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md) remains the progress source; the versioned restore closeout is merged. VIN-269 remains open for upstream remediation under the approved temporary exception below.
 
 The owner's security/logging feedback was independently checked against clean main. Nonce equality/freshness, deny behavior, spoofed forwarding and documentation-browser CSP checks already exist. The [security runbook](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/security-headers.md) separates trusted application schemes from Vercel edge HSTS. Optional policies require compatibility decisions, particularly Swagger OAuth. The unused `core/logging.py` is initial scaffolding; active logging is in `main.py` and `core/observability.py`, not CloudWatch. Removing that misleading placeholder is a future cleanup candidate, not a demonstrated monitoring defect or active implementation. Tests were inspected for this feedback, not rerun by the investigator. No separate duplicate ticket was created.
 
@@ -284,3 +284,19 @@ evidence and expiry fail; runtime auditing remains mandatory and clean. Full raw
 reports and the explicit accepted-risk job summary remain visible. No protected
 check is disabled. The [versioned policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/tooling.md#temporary-vin-269-tooling-exception--expires-10-october-2026)
 owns the command, scope and removal rules; do not extend or repin it silently.
+
+## Final demo package — 4 October 2026
+
+[PR #286](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/286) reconciles
+the existing guides with a clean isolated bootstrap and fresh hosted sandbox
+purchase. The [versioned rehearsal](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/demo.md#final-rehearsal--4-october-2026)
+identifies the tested revisions, stopped local resources, retained fictional paid
+record and timing limits. The shopping segment took 4m01s; setup and narration
+were not timed. Monitoring, restore and accessibility proof retain their original
+dates and bounded scope.
+
+Use the [canonical plan](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio-completion.md)
+and [VIN-155](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/155)
+for completion, rather than another Wiki checklist. Deferred automatic review
+enforcement, expiring dependency risk, process-local rate limits, copied JWTs and
+late-write ordering remain explicit. Customer features follow the scoped demo.

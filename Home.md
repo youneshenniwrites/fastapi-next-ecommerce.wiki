@@ -8,7 +8,7 @@ VINDOR is a fictional desk-accessories shop built as a senior software engineeri
 
 Cart persistence, disconnected-action recovery and account isolation are now [verified on hosted development](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/89#issuecomment-5957737474) for PR #252. The [cart handbook](Cart-storefront) explains the recovery contract and retained limits.
 
-**Demo guide:** The [hosted shopping walkthrough and five-minute script](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/demo.md) are available on main through merged [PR #199](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/199) (VIN-198).
+**Demo guide:** The [hosted shopping walkthrough and five-minute script](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/demo.md) now include the final 4 October rehearsal: a new fictional development purchase reached server-confirmed paid status and persisted in history. A clean isolated local bootstrap/account flow also passed. [VIN-262](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/262) retains the evidence and limits; the canonical plan owns completion status.
 
 [Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
 

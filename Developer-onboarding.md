@@ -21,7 +21,7 @@ make dev
 make demo
 ```
 
-`make dev` preserves or generates local credentials, installs locked Python dependencies, builds the API, starts PostgreSQL, applies migrations and waits for health. `make demo` seeds six fictional products only when the catalog is empty. Credentials are ignored by Git. `make down` stops the stack while preserving database data.
+`make dev` preserves or generates local credentials, installs locked Python dependencies, builds the API, starts PostgreSQL, applies migrations and waits for health. `make demo` seeds twelve fictional products only when the catalog is empty. Credentials are ignored by Git. `make down` stops the stack while preserving database data.
 
 Before starting the storefront, preserve an existing `.env.local`, or copy the
 example below if it is absent. Use `http://127.0.0.1:3000`, matching `APP_ORIGIN`
@@ -33,8 +33,19 @@ cd frontend
 npm ci
 # Only if .env.local does not already exist:
 cp -n .env.example .env.local
-npm run dev
 ```
+
+If `.env.local` already exists, merge the required local session settings into
+it before starting; copying with `-n` preserves the old file and adds nothing:
+
+```dotenv
+APP_ORIGIN=http://127.0.0.1:3000
+ALLOW_LOCAL_HTTP_SESSIONS=true
+```
+
+Preserve its `API_BASE_URL` and other settings. Match `APP_ORIGIN` to the exact
+browser origin and port; the HTTP permission applies only to loopback development.
+Restart the server after updating the file, then run `npm run dev`.
 
 ## Open the application
 
