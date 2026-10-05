@@ -63,8 +63,14 @@ Background context: [portfolio objective](https://github.com/youneshenniwrites/f
 The owner selected a workspace/home-office catalog of up to 100 products, with
 roughly 60 as a planning target. [VIN-288](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/288)
 links the five catalog stories and their dependencies. The first unblocked story
-is full-catalog queries in VIN-289. Refinement is complete; feature implementation
-has not resumed. The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
+was full-catalog queries in VIN-289. That backend story is now delivered in
+[PR #307](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/307), with
+development query verification recorded on
+[VIN-289](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/289).
+Next is VIN-287: connect the existing storefront to server-rendered pagination,
+URL filters and share/return navigation. The expanded assortment is still planned;
+the query endpoint alone does not add products or change the browser interface.
+The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
 
 Use the [Customer features view](https://github.com/users/youneshenniwrites/projects/1/views/3)
 for the shopping roadmap and the [Technical improvements view](https://github.com/users/youneshenniwrites/projects/1/views/4)

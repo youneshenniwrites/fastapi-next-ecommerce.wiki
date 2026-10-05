@@ -35,6 +35,18 @@ sequenceDiagram
 
 Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching and a timeout. The first 100 products support local filtering; this is not yet a scalable search solution.
 
+[VIN-289](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/289), delivered in
+[PR #307](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/307), adds
+`GET /api/v1/products/search`: FastAPI filters and sorts the complete catalog
+before returning a bounded page and matching total from one database snapshot.
+It defaults to 24 products and caps requests at 100, preserving the existing list,
+detail and admin contracts. Prices remain exact GBP strings. See the
+[query contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#catalog-search-and-pagination-vin-289)
+for validation, literal search characters, stable ties and collation limits.
+The development API was verified on 5 October; the current demo contains six products.
+VIN-287 will connect this endpoint to server-rendered pagination and URL-owned
+filters. Until that integration lands, the browser flow above is unchanged.
+
 ## Authentication and data correctness
 
 Passwords use Argon2 hashing, with legacy bcrypt verification and upgrade on login. Login returns a JWT bearer token. Protected endpoints check the active user; product writes require an active admin. Public registration creates customers only. Next.js provides registration/login screens and server-mediated registration, login, profile and logout handlers. The bearer token is stored in a host-only HttpOnly cookie; FastAPI remains authoritative for active-user checks and expiry. Registration/login screens are delivered (#25 / #64). Profile/account navigation and sign-out are delivered in #26 / #66. The [complete account journey](Customer-accounts) is verified on desktop and mobile (#27).
