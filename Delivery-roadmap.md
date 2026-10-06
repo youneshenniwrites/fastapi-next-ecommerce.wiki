@@ -71,8 +71,8 @@ VIN-287 is delivered in [PR #309](https://github.com/youneshenniwrites/fastapi-n
 the storefront uses server-rendered pages, URL filters, and share/return navigation.
 VIN-290's category browsing is merged in [PR #316](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/316)
 (`4dad3b0`). Shoppers can keep search and sort while choosing one workspace
-category. The hosted development check of that journey is still open, so VIN-290
-is not Done yet. VIN-291 is next after that check. The expanded assortment is
+category. That journey was checked on the development storefront. VIN-291 is
+next. The expanded assortment is
 still planned. The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
 
 Use the [Customer features view](https://github.com/users/youneshenniwrites/projects/1/views/3)

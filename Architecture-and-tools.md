@@ -48,8 +48,9 @@ VIN-287, delivered in [PR #309](https://github.com/youneshenniwrites/fastapi-nex
 connects this endpoint to server-rendered pagination and URL-owned filters.
 VIN-290, merged in [PR #316](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/316),
 adds one category per product, `GET /api/v1/categories/`, and a `category` filter
-on search. All is the omitted parameter. The hosted development browse check for
-that release is still open.
+on search. All is the omitted parameter. The development storefront was checked:
+Lighting shows Task Light, the product page names that category, and an unknown
+slug says the category does not exist.
 
 ## Authentication and data correctness
 
