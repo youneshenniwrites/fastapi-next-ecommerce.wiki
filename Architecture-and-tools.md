@@ -44,8 +44,12 @@ detail and admin contracts. Prices remain exact GBP strings. See the
 [query contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#catalog-search-and-pagination-vin-289)
 for validation, literal search characters, stable ties and collation limits.
 The development API was verified on 5 October; the current demo contains six products.
-VIN-287 will connect this endpoint to server-rendered pagination and URL-owned
-filters. Until that integration lands, the browser flow above is unchanged.
+VIN-287, delivered in [PR #309](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/309),
+connects this endpoint to server-rendered pagination and URL-owned filters.
+VIN-290, merged in [PR #316](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/316),
+adds one category per product, `GET /api/v1/categories/`, and a `category` filter
+on search. All is the omitted parameter. The hosted development browse check for
+that release is still open.
 
 ## Authentication and data correctness
 
