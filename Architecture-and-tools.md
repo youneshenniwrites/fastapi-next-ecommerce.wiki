@@ -39,8 +39,8 @@ Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching a
 [PR #307](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/307), adds
 `GET /api/v1/products/search`: FastAPI filters and sorts the complete catalog
 before returning a bounded page and matching total from one database snapshot.
-It defaults to 24 products and caps requests at 100, preserving the existing list,
-detail and admin contracts. Prices remain exact GBP strings. See the
+It defaults to 24 products and caps requests at 100. VIN-289 left list, detail
+and admin writes unchanged. Prices remain exact GBP strings. See the
 [query contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#catalog-search-and-pagination-vin-289)
 for validation, literal search characters, stable ties and collation limits.
 The development API was verified on 5 October; the current demo contains six products.
@@ -48,9 +48,13 @@ VIN-287, delivered in [PR #309](https://github.com/youneshenniwrites/fastapi-nex
 connects this endpoint to server-rendered pagination and URL-owned filters.
 VIN-290, merged in [PR #316](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/316),
 adds one category per product, `GET /api/v1/categories/`, and a `category` filter
-on search. All is the omitted parameter. The development storefront was checked:
-Lighting shows Task Light, the product page names that category, and an unknown
-slug says the category does not exist.
+on search. Product reads include `category` as `slug` and `name`. Create requires
+a stored slug and returns 422 without a valid one. Update may omit it. Search
+returns 404 for an unknown slug; create and update return 422. All is the omitted
+search parameter. The collection page loads the category list. The product page
+loads the product and shows the embedded category. The development storefront was
+checked: Lighting shows Task Light, the product page names that category, and an
+unknown slug says the category does not exist.
 
 ## Authentication and data correctness
 
