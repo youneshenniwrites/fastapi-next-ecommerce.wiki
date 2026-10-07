@@ -113,6 +113,17 @@ flowchart TD
 
 [VINDOR engineering delivery](https://github.com/users/youneshenniwrites/projects/1) is linked to the repository. The repository's [delivery workflow](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery.md) defines ticket scope, board transitions, PR linkage and completion evidence. The board owns live status; this Wiki explains the system. Scheduled dependency review is not configured.
 
+Issue cards distinguish purple **type: epic**, blue **type: story**, red
+**type: bug** and grey **type: task**. Epic titles start **[EPIC]**, so a parent
+such as VIN-288 remains recognisable even when labels are hidden. Linked children
+have their own category; one completed child does not complete its parent.
+Categories are independent of status, priority and workstream. The separate
+[issue forms](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/new/choose)
+apply category labels automatically; CLI/API and blank-form issues need explicit
+classification. See the [canonical hierarchy policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/delivery.md#ticket-hierarchy-and-review-scope)
+for definitions and reclassification. This convention merged in
+[PR #322](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/322).
+
 ## PR workflow
 
 Use the actual GitHub issue number as the project key: **VIN-158 means ISSUE #158**, not PR #158. Keep PR numbers explicit, for example **PR #163 implements VIN-158**. Do not invent a separate numbering system.

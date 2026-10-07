@@ -12,6 +12,10 @@ Cart persistence, disconnected-action recovery and account isolation are now [ve
 
 [Open the delivery Kanban board](https://github.com/users/youneshenniwrites/projects/1) to see current tickets, dependencies and PR progress.
 
+Parent epics now have **[EPIC]** titles, with distinct category labels for epics,
+stories, bugs and tasks. [Reading the issue cards](Testing-and-delivery#delivery-board)
+explains the hierarchy without changing delivery status or priority.
+
 [Open the production storefront](https://vindor-ecommerce.vercel.app) · [Production Swagger docs](https://vindor-api-production.vercel.app/docs)
 
 [Try the development storefront](https://vindor-ecommerce-development.vercel.app) · [Explore the development API](https://vindor-api-development.vercel.app/docs)
