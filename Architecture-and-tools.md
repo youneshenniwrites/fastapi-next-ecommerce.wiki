@@ -109,8 +109,9 @@ The [component guide](https://github.com/youneshenniwrites/fastapi-next-ecommerc
 
 ## Photography and identity
 
-VINDOR uses seven locally served, licensed WebP photographs, responsive image sizes,
-and a Lucide placeholder for unknown catalog names. Photos are representative of
+VINDOR uses locally served, licensed WebP photographs and responsive image sizes.
+A product stores the photograph's file key, so a rename keeps the picture. A
+missing or unknown key uses a Lucide placeholder. Photos are representative of
 the fictional collection; sources and usage context are recorded in the repository
 [photo credits](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/frontend/PHOTO_CREDITS.md).
 Repository slug and database identifiers remain stable; original FORME domains

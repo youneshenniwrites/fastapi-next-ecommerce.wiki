@@ -72,8 +72,11 @@ the storefront uses server-rendered pages, URL filters, and share/return navigat
 VIN-290's category browsing is merged in [PR #316](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/316)
 (`4dad3b0`). Shoppers can keep search and sort while choosing one workspace
 category. That journey was checked on the development storefront. VIN-291 is
-next. The expanded assortment is
-still planned. The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
+delivered in [PR #320](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/320)
+(`c4b05b3`): a product keeps one local photograph when it is renamed, and the
+page shows optional material and millimetre facts. That was checked on the
+development storefront. VIN-292's larger assortment is still planned, so VIN-288
+stays open. The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
 
 Use the [Customer features view](https://github.com/users/youneshenniwrites/projects/1/views/3)
 for the shopping roadmap and the [Technical improvements view](https://github.com/users/youneshenniwrites/projects/1/views/4)
