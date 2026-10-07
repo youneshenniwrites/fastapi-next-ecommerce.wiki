@@ -24,16 +24,16 @@ sequenceDiagram
     participant N as Next.js server
     participant F as FastAPI
     participant D as PostgreSQL
-    B->>N: Open catalog or product page
-    N->>F: GET products through typed API client
-    F->>D: Query products with SQLAlchemy
-    D-->>F: Product records
-    F-->>N: JSON with GBP price strings
-    N-->>B: Rendered storefront and product data
-    Note over B: Filter and sort the loaded catalog locally
+    B->>N: Open or navigate the collection
+    N->>F: GET product search page and category counts through typed API client
+    F->>D: Filter, sort, count and page products with SQLAlchemy
+    D-->>F: Matching page, total and category counts
+    F-->>N: Bounded JSON with GBP price strings and categories
+    N-->>B: Render the selected page and URL-owned controls
+    Note over B: Submit search or navigate filters/pages to request the next server render
 ```
 
-Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching and a timeout. The first 100 products support local filtering; this is not yet a scalable search solution.
+Next.js uses a server-side API_BASE_URL. Catalog requests use no-store caching and a timeout. The collection reads one page of 24 products by default, with search, stock, category, sort and page held in the URL. FastAPI and PostgreSQL filter and order before pagination; the browser does not filter a preloaded catalog. Product details read one product and its embedded category rather than the category list.
 
 [VIN-289](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/289), delivered in
 [PR #307](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/307), adds
