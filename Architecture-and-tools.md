@@ -43,7 +43,11 @@ It defaults to 24 products and caps requests at 100. VIN-289 left list, detail
 and admin writes unchanged. Prices remain exact GBP strings. See the
 [query contract](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/api.md#catalog-search-and-pagination-vin-289)
 for validation, literal search characters, stable ties and collation limits.
-The development API was verified on 5 October; the current demo contains six products.
+The development API was verified on 5 October with six products. On 8 October 2026
+[VIN-292](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/292)
+imported the reviewed catalog into development at Alembic revision `0010`:
+60 products, pages of 24, and schema backup `backup_vin292_20261008T183008Z`.
+Production was not imported.
 VIN-287, delivered in [PR #309](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/309),
 connects this endpoint to server-rendered pagination and URL-owned filters.
 VIN-290, merged in [PR #316](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/316),

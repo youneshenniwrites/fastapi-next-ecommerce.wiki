@@ -75,8 +75,12 @@ category. That journey was checked on the development storefront. VIN-291 is
 delivered in [PR #320](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/320)
 (`c4b05b3`): a product keeps one local photograph when it is renamed, and the
 page shows optional material and millimetre facts. That was checked on the
-development storefront. VIN-292's larger assortment is still planned, so VIN-288
-stays open. The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
+development storefront. VIN-292 is delivered in
+[PR #324](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/324)
+(`9653a91`): the development catalog was imported on 8 October 2026 to 60
+products after backup `backup_vin292_20261008T183008Z`, and one fictional
+sandbox purchase was paid. VIN-288 stays in progress as the parent release.
+The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
 
 Use the [Customer features view](https://github.com/users/youneshenniwrites/projects/1/views/3)
 for the shopping roadmap and the [Technical improvements view](https://github.com/users/youneshenniwrites/projects/1/views/4)
