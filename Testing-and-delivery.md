@@ -295,12 +295,13 @@ The owner's security/logging feedback was independently checked against clean ma
 ## Temporary dependency risk acceptance — 3 October 2026
 
 The complete audit still reports the existing development-tool `braces` advisory.
-The owner-approved exception expires **10 October 2026 at 23:59 UTC**; it is accepted
-risk, not a security fix. Exact dependency-file hashes and advisory paths restrict
-its scope. Other findings, runtime exposure, changed dependencies, invalid audit
-evidence and expiry fail; runtime auditing remains mandatory and clean. Full raw
-reports and the explicit accepted-risk job summary remain visible. No protected
-check is disabled. The [versioned policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/tooling.md#temporary-vin-269-tooling-exception--expires-10-october-2026)
+The owner-approved exception was extended once on 8 October and now expires
+**17 October 2026 at 23:59 UTC**; it is accepted risk, not a security fix. Exact
+dependency-file hashes and advisory paths restrict its scope. Other findings,
+runtime exposure, changed dependencies, invalid audit evidence and expiry fail;
+runtime auditing remains mandatory and clean. Full raw reports and the explicit
+accepted-risk job summary remain visible. No protected check is disabled. The
+[versioned policy](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/tooling.md#temporary-vin-269-tooling-exception--expires-17-october-2026)
 owns the command, scope and removal rules; do not extend or repin it silently.
 
 ## Final demo package — 4 October 2026

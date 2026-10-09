@@ -58,7 +58,7 @@ Additional controls such as static backend typing, code scanning and required-ch
 
 Background context: [portfolio objective](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/portfolio.md) and [implementation roadmap](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/plans/roadmap.md).
 
-## Planned customer expansion
+## Delivered catalog release
 
 The owner selected a workspace/home-office catalog of up to 100 products, with
 roughly 60 as a planning target. [VIN-288](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/288)
@@ -79,7 +79,7 @@ development storefront. VIN-292 is delivered in
 [PR #324](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/324)
 (`9653a91`): the development catalog was imported on 8 October 2026 to 60
 products after backup `backup_vin292_20261008T183008Z`, and one fictional
-sandbox purchase was paid. VIN-288 stays in progress as the parent release.
+sandbox purchase was paid. VIN-288 is delivered. The parent epic is closed and Done.
 The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
 
 Use the [Customer features view](https://github.com/users/youneshenniwrites/projects/1/views/3)
