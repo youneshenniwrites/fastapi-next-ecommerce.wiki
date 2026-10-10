@@ -94,7 +94,7 @@ display metadata; project IDs and credentials remain stable.
 
 Open [development registration](https://vindor-ecommerce-development.vercel.app/register),
 use a fictional email and a unique demo-only password (8–128 characters), then
-follow **Continue to sign in**. Successful sign-in returns to the collection.
+follow **Continue to sign in**. That sign-in has no selected product, so it returns to the collection. Sign in to add on a product returns to that product and keeps the recognised collection filters.
 Duplicate registrations offer sign-in guidance; invalid credentials and service
 outages have separate messages. The API controls authentication and privileges.
 Choose **My account** after signing in to view your email and membership date, then **Sign out** to end the browser session. Opening `/account` without a valid session shows a sign-in prompt. Do not expect password reset or

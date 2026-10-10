@@ -89,7 +89,7 @@ See [current architecture](https://github.com/youneshenniwrites/fastapi-next-eco
 
 ## Customer session boundary
 
-PR #41 adds POST `/api/session/login`, GET `/api/session/me` and POST `/api/session/logout`. PR #64 adds POST `/api/session/register` and the `/register` and `/login` screens. Registration does not automatically sign in; successful login returns to the catalog. Mutations require an exact configured trusted origin (APP_ORIGIN or a validated APP_ORIGIN_ALIASES entry); private responses are not cached. HTTPS uses Secure cookies, and loopback HTTP requires explicit local configuration. Logout clears the browser cookie but does not revoke a copied JWT. See the [session design and configuration](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md).
+PR #41 adds POST `/api/session/login`, GET `/api/session/me` and POST `/api/session/logout`. PR #64 adds POST `/api/session/register` and the `/register` and `/login` screens. Registration does not automatically sign in. A sign-in with no selected product returns to the catalog. Sign in to add returns to that product and keeps the recognised collection filters. Mutations require an exact configured trusted origin (APP_ORIGIN or a validated APP_ORIGIN_ALIASES entry); private responses are not cached. HTTPS uses Secure cookies, and loopback HTTP requires explicit local configuration. Logout clears the browser cookie but does not revoke a copied JWT. See the [session design and configuration](https://github.com/youneshenniwrites/fastapi-next-ecommerce/blob/main/docs/design/customer-sessions.md).
 
 ## Hosted demo
 

@@ -80,6 +80,9 @@ development storefront. VIN-292 is delivered in
 (`9653a91`): the development catalog was imported on 8 October 2026 to 60
 products after backup `backup_vin292_20261008T183008Z`, and one fictional
 sandbox purchase was paid. VIN-288 is delivered. The parent epic is closed and Done.
+VIN-293 is delivered in [PR #334](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/334)
+(`7958b0e`): Sign in to add returns to that product with its collection filters.
+The development journey was checked, and production is on the same revision.
 The versioned plan update merged in [PR #301](https://github.com/youneshenniwrites/fastapi-next-ecommerce/pull/301).
 
 Use the [Customer features view](https://github.com/users/youneshenniwrites/projects/1/views/3)
@@ -90,7 +93,7 @@ stay on the source issues rather than a second checklist here.
 [Catalog administration (VIN-295)](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/295)
 is explicitly deferred; single-shop versus separate-shop discovery remains open.
 [VIN-300](https://github.com/youneshenniwrites/fastapi-next-ecommerce/issues/300)
-saves later account and purchase-support work. These are new roadmaps, not extra
+saves later account recovery and purchase-support work. These are new roadmaps, not extra
 requirements for the completed demo.
 
 ## Ticket execution
